@@ -1,0 +1,8 @@
+# Cấu hình worker chạy job nền (hàng đợi trong bảng pipeline_runs).
+# Không có chuẩn chung cho hai con số này; chọn theo thời gian fit đo được ở Chặng 2
+# (15–24 phút/lần). Ngưỡng job "chết" chỉ cần lớn hơn nhiều lần chu kỳ heartbeat.
+
+heartbeat_interval_seconds: 30
+# Job running/cancelling không gửi heartbeat lâu hơn ngưỡng này bị chuyển sang failed.
+# Không tự chạy lại: người dùng quyết định.
+stale_after_seconds: 300

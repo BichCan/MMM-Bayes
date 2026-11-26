@@ -1,0 +1,193 @@
+{
+ "company": "1f064c830243a1e4f6cb97856b63a76e",
+ "prior": "default",
+ "split": "val",
+ "seed": 2026,
+ "sampler": {
+  "chains": 4,
+  "warmup": 1000,
+  "draws": 1000,
+  "target_accept": 0.99
+ },
+ "git_commit": "20bf4a19b30711a4bd12c25863640f7676e54182",
+ "seconds": 326,
+ "fit_window": [
+  "2020-02-05",
+  "2023-09-01",
+  1305
+ ],
+ "horizon": [
+  "2023-09-02",
+  "2023-11-30",
+  90
+ ],
+ "d17": {
+  "passed": true,
+  "rhat": {
+   "value": 1.004,
+   "threshold": 1.01,
+   "passed": true
+  },
+  "ess": {
+   "value": 1344,
+   "threshold": 400,
+   "passed": true
+  },
+  "divergences": {
+   "value": 0,
+   "threshold": 0,
+   "passed": true
+  }
+ },
+ "worst_parameters": [
+  {
+   "name": "Trend · nút 2",
+   "rhat": 1.003,
+   "ess_bulk": 1344,
+   "ess_tail": 1939,
+   "passed": true
+  },
+  {
+   "name": "Hệ số chặn",
+   "rhat": 1.003,
+   "ess_bulk": 1368,
+   "ess_tail": 1706,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 5",
+   "rhat": 1.003,
+   "ess_bulk": 1427,
+   "ess_tail": 1953,
+   "passed": true
+  },
+  {
+   "name": "Mùa vụ năm · cos 1",
+   "rhat": 1.001,
+   "ess_bulk": 1441,
+   "ess_tail": 1896,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 8",
+   "rhat": 1.002,
+   "ess_bulk": 1476,
+   "ess_tail": 2016,
+   "passed": true
+  }
+ ],
+ "skipped": [
+  "Kênh meta_other_spend (chi dưới 0.1% tổng chi, bị loại khỏi mô hình)"
+ ],
+ "priors": {
+  "google_search_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "google_shopping_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "google_pmax_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "google_display_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_facebook_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_instagram_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_other_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  }
+ },
+ "roi": {
+  "google_search_spend": {
+   "median": 1.788756645598073,
+   "q03": 1.1293540050318263,
+   "q97": 2.768438568163656
+  },
+  "google_shopping_spend": {
+   "median": 2.0998779260841642,
+   "q03": 1.4374779758341827,
+   "q97": 3.005575254689392
+  },
+  "google_pmax_spend": {
+   "median": 1.9284004777621297,
+   "q03": 1.206932208517235,
+   "q97": 2.9930209342294183
+  },
+  "google_display_spend": {
+   "median": 1.9825102287797334,
+   "q03": 1.2428919555797342,
+   "q97": 3.1384557675795905
+  },
+  "meta_facebook_spend": {
+   "median": 1.5703613226142121,
+   "q03": 1.214533165383665,
+   "q97": 1.9848681098639696
+  },
+  "meta_instagram_spend": {
+   "median": 1.9810168724860706,
+   "q03": 1.5390333558972553,
+   "q97": 2.4627507659417165
+  }
+ },
+ "metrics": {
+  "n_days": 90,
+  "mean_actual": 2545.617778754411,
+  "crps_mean": 873.4625403744039,
+  "crps_rel": 0.34312399436564095,
+  "cov80": 0.7555555555555555,
+  "cov94": 0.9888888888888889,
+  "mae_median": 1251.5174569736464,
+  "wape_median": 0.4916360450570167,
+  "total_actual": 229105.600087897,
+  "total_pred_median": 293524.9692672903,
+  "total_bias_pct": 28.117762793523447,
+  "total_in_94": false
+ }
+}

@@ -1,0 +1,64 @@
+{
+  "n_pairs_main": 113,
+  "n_pairs_d17": 113,
+  "lpd_nopool_abs_median": 0.0178,
+  "note": "lpd_nopool ≈ 0 theo cấu tạo (L = p_post / p_prior); |lpd_nopool| lớn ở cặp nào là dấu hiệu GMM/kẹp lệch ở cặp đó",
+  "table": [
+    {
+      "doi_chung": "Không gộp (tiên nghiệm ngầm giai đoạn 1)",
+      "cau_hoi": "Phân cấp có giúp so với để mỗi công ty tự học không",
+      "n_cap": 113,
+      "n_cong_ty": 28,
+      "lpd_diff_mean": 0.2319,
+      "lpd_diff_median": 0.0603,
+      "ty_le_cap_day_du_tot_hon": 0.5664,
+      "do_phu_day_du": 0.8462,
+      "do_phu_doi_chung": 0.8654,
+      "do_rong_day_du_trung_vi": 4.503,
+      "do_rong_doi_chung_trung_vi": 5.11,
+      "ghi_chu": "các cặp có LOCO bản chính đạt D17"
+    },
+    {
+      "doi_chung": "Tiên nghiệm mặc định của ứng dụng",
+      "cau_hoi": "Tiên nghiệm học được có hơn tiên nghiệm đặt tay không",
+      "n_cap": 113,
+      "n_cong_ty": 28,
+      "lpd_diff_mean": 5.9087,
+      "lpd_diff_median": -0.0117,
+      "ty_le_cap_day_du_tot_hon": 0.4956,
+      "do_phu_day_du": 0.8462,
+      "do_phu_doi_chung": 0.5962,
+      "do_rong_day_du_trung_vi": 4.503,
+      "do_rong_doi_chung_trung_vi": 1.476,
+      "ghi_chu": "các cặp có LOCO bản chính đạt D17"
+    },
+    {
+      "doi_chung": "Gộp hết (một ROI chung)",
+      "cau_hoi": "Có cần phân biệt kênh, ngành, công ty không",
+      "n_cap": 50,
+      "n_cong_ty": 13,
+      "lpd_diff_mean": 0.0218,
+      "lpd_diff_median": 0.0075,
+      "ty_le_cap_day_du_tot_hon": 0.62,
+      "do_phu_day_du": 0.8605,
+      "do_phu_doi_chung": 0.8605,
+      "do_rong_day_du_trung_vi": 4.468,
+      "do_rong_doi_chung_trung_vi": 4.448,
+      "ghi_chu": "chỉ các cặp cả hai đạt D17; đối chứng đạt D17 ở 13/28 công ty"
+    },
+    {
+      "doi_chung": "Chỉ có tầng kênh",
+      "cau_hoi": "Tầng ngành, ô và công ty có giúp không",
+      "n_cap": 49,
+      "n_cong_ty": 12,
+      "lpd_diff_mean": 0.0631,
+      "lpd_diff_median": -0.0028,
+      "ty_le_cap_day_du_tot_hon": 0.4694,
+      "do_phu_day_du": 0.875,
+      "do_phu_doi_chung": 0.875,
+      "do_rong_day_du_trung_vi": 4.48,
+      "do_rong_doi_chung_trung_vi": 4.467,
+      "ghi_chu": "chỉ các cặp cả hai đạt D17; đối chứng đạt D17 ở 12/28 công ty"
+    }
+  ]
+}

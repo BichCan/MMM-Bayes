@@ -1,0 +1,193 @@
+{
+ "company": "1f064c830243a1e4f6cb97856b63a76e",
+ "prior": "default",
+ "split": "test",
+ "seed": 2026,
+ "sampler": {
+  "chains": 4,
+  "warmup": 1000,
+  "draws": 1000,
+  "target_accept": 0.99
+ },
+ "git_commit": "aa0ac1dab6db003ba4d33ddaaaa9b7e7d5557b42",
+ "seconds": 344,
+ "fit_window": [
+  "2020-02-05",
+  "2023-11-30",
+  1395
+ ],
+ "horizon": [
+  "2023-12-01",
+  "2024-05-29",
+  181
+ ],
+ "d17": {
+  "passed": true,
+  "rhat": {
+   "value": 1.005,
+   "threshold": 1.01,
+   "passed": true
+  },
+  "ess": {
+   "value": 1380,
+   "threshold": 400,
+   "passed": true
+  },
+  "divergences": {
+   "value": 0,
+   "threshold": 0,
+   "passed": true
+  }
+ },
+ "worst_parameters": [
+  {
+   "name": "Trend · nút 6",
+   "rhat": 1.002,
+   "ess_bulk": 1380,
+   "ess_tail": 1904,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 9",
+   "rhat": 1.002,
+   "ess_bulk": 1435,
+   "ess_tail": 2172,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 12",
+   "rhat": 1.002,
+   "ess_bulk": 1468,
+   "ess_tail": 2039,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 3",
+   "rhat": 1.003,
+   "ess_bulk": 1472,
+   "ess_tail": 2086,
+   "passed": true
+  },
+  {
+   "name": "Mùa vụ năm · cos 1",
+   "rhat": 1.001,
+   "ess_bulk": 1562,
+   "ess_tail": 1730,
+   "passed": true
+  }
+ ],
+ "skipped": [
+  "Kênh meta_other_spend (chi dưới 0.1% tổng chi, bị loại khỏi mô hình)"
+ ],
+ "priors": {
+  "google_search_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "google_shopping_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "google_pmax_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "google_display_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_facebook_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_instagram_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_other_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  }
+ },
+ "roi": {
+  "google_search_spend": {
+   "median": 1.8164566564027753,
+   "q03": 1.1682475826763814,
+   "q97": 2.8325520924699
+  },
+  "google_shopping_spend": {
+   "median": 2.119361670233812,
+   "q03": 1.4322609813046099,
+   "q97": 3.0882134916197095
+  },
+  "google_pmax_spend": {
+   "median": 1.8550199212129164,
+   "q03": 1.1770797612660706,
+   "q97": 2.8255150754739025
+  },
+  "google_display_spend": {
+   "median": 1.9952337636899613,
+   "q03": 1.2519566718177575,
+   "q97": 3.1687865607216055
+  },
+  "meta_facebook_spend": {
+   "median": 1.4776428803343502,
+   "q03": 1.1352628989962459,
+   "q97": 1.8776774075139784
+  },
+  "meta_instagram_spend": {
+   "median": 1.7015784128984133,
+   "q03": 1.3804107605079705,
+   "q97": 2.0486972882903394
+  }
+ },
+ "metrics": {
+  "n_days": 181,
+  "mean_actual": 2206.285939827464,
+  "crps_mean": 866.8963295344151,
+  "crps_rel": 0.3929211141155204,
+  "cov80": 0.5082872928176796,
+  "cov94": 0.7403314917127072,
+  "mae_median": 1144.5648872456597,
+  "wape_median": 0.5187745008859401,
+  "total_actual": 399337.755108771,
+  "total_pred_median": 393337.442278447,
+  "total_bias_pct": -1.5025658740155046,
+  "total_in_94": true
+ }
+}

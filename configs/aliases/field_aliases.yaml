@@ -1,0 +1,56 @@
+# Danh sách alias (tên thay thế) tiêu chuẩn cho từng trường dữ liệu trong MMM
+
+date:
+  - date
+  - day
+  - timestamp
+  - stat_date
+  - period
+  - reporting_starts
+  - order_date
+  - transaction_date
+
+revenue:
+  - revenue
+  - sales
+  - total_sales
+  - net_sales
+  - gross_sales
+  - income
+  - turnover
+  - gmv
+
+spend:
+  - spend
+  - cost
+  - marketing_spend
+  - total_cost
+  - ad_spend
+  - amount_spent
+  - media_cost
+
+impressions:
+  - impressions
+  - views
+  - impr
+  - ad_impressions
+
+clicks:
+  - clicks
+  - link_clicks
+  - ad_clicks
+
+conversions:
+  - conversions
+  - purchases
+  - orders
+  - results
+  - total_orders
+  - complete_payment
+
+channel:
+  - channel
+  - media_channel
+  - platform
+  - source
+  - medium

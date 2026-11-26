@@ -1,0 +1,508 @@
+g++ not available, if using conda: `conda install gxx`
+[start] company:cbfad6a9
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_google_search_spend, ec_google_search_spend, slope_google_search_spend, roi_google_search_spend, alpha_google_shopping_spend, ec_google_shopping_spend, slope_google_shopping_spend, roi_google_shopping_spend, alpha_google_pmax_spend, ec_google_pmax_spend, slope_google_pmax_spend, roi_google_pmax_spend, alpha_google_display_spend, ec_google_display_spend, slope_google_display_spend, roi_google_display_spend, alpha_google_video_spend, ec_google_video_spend, slope_google_video_spend, roi_google_video_spend, alpha_meta_facebook_spend, ec_meta_facebook_spend, slope_meta_facebook_spend, roi_meta_facebook_spend, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 935 seconds.
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+The effective sample size per chain is smaller than 100 for some parameters.  A higher number is needed for reliable rhat and ess computation. See https://arxiv.org/abs/1903.08008 for details
+[done] company:cbfad6a9: 1047 s, D17 passed = False
+[start] company:21ae5756
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_google_search_spend, ec_google_search_spend, slope_google_search_spend, roi_google_search_spend, alpha_google_shopping_spend, ec_google_shopping_spend, slope_google_shopping_spend, roi_google_shopping_spend, alpha_google_pmax_spend, ec_google_pmax_spend, slope_google_pmax_spend, roi_google_pmax_spend, alpha_meta_facebook_spend, ec_meta_facebook_spend, slope_meta_facebook_spend, roi_meta_facebook_spend, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 325 seconds.
+[done] company:21ae5756: 373 s, D17 passed = True
+[start] company:672c53b9
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_google_search_spend, ec_google_search_spend, slope_google_search_spend, roi_google_search_spend, alpha_google_shopping_spend, ec_google_shopping_spend, slope_google_shopping_spend, roi_google_shopping_spend, alpha_google_pmax_spend, ec_google_pmax_spend, slope_google_pmax_spend, roi_google_pmax_spend, alpha_google_video_spend, ec_google_video_spend, slope_google_video_spend, roi_google_video_spend, alpha_meta_facebook_spend, ec_meta_facebook_spend, slope_meta_facebook_spend, roi_meta_facebook_spend, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 830 seconds.
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+The effective sample size per chain is smaller than 100 for some parameters.  A higher number is needed for reliable rhat and ess computation. See https://arxiv.org/abs/1903.08008 for details
+[done] company:672c53b9: 887 s, D17 passed = False
+[start] synthetic:0
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 707 seconds.
+[done] synthetic:0: 764 s, D17 passed = True
+[start] repro:0
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 844 seconds.
+[done] repro:0: 860 s, D17 passed = True
+[start] synthetic:1
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 678 seconds.
+[done] synthetic:1: 756 s, D17 passed = True
+[start] synthetic:2
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 678 seconds.
+[done] synthetic:2: 718 s, D17 passed = True
+[start] synthetic:3
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 570 seconds.
+[done] synthetic:3: 622 s, D17 passed = True
+[start] synthetic:4
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 481 seconds.
+[done] synthetic:4: 515 s, D17 passed = True
+[start] synthetic:5
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 459 seconds.
+[done] synthetic:5: 492 s, D17 passed = True
+[start] synthetic:6
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 679 seconds.
+[done] synthetic:6: 739 s, D17 passed = True
+[start] synthetic:7
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 443 seconds.
+[done] synthetic:7: 481 s, D17 passed = True
+[start] synthetic:8
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 486 seconds.
+[done] synthetic:8: 522 s, D17 passed = True
+[start] synthetic:9
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_ch1, ec_ch1, slope_ch1, roi_ch1, alpha_ch2, ec_ch2, slope_ch2, roi_ch2, alpha_ch3, ec_ch3, slope_ch3, roi_ch3, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 530 seconds.
+[done] synthetic:9: 560 s, D17 passed = True
+{
+ "stage1": {
+  "rows": [
+   {
+    "company": "cbfad6a9",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.753,
+    "stage1_median": 1.65,
+    "contraction": 0.869,
+    "log_deviation": 0.06,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_shopping_spend",
+    "app_median": 1.833,
+    "stage1_median": 1.499,
+    "contraction": 0.755,
+    "log_deviation": 0.201,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_search_spend",
+    "app_median": 1.508,
+    "stage1_median": 0.986,
+    "contraction": 0.649,
+    "log_deviation": 0.425,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_video_spend",
+    "app_median": 1.982,
+    "stage1_median": 1.759,
+    "contraction": 0.393,
+    "log_deviation": 0.12,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_pmax_spend",
+    "app_median": 1.543,
+    "stage1_median": 0.293,
+    "contraction": -0.069,
+    "log_deviation": 1.66,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_display_spend",
+    "app_median": 1.998,
+    "stage1_median": 12.106,
+    "contraction": 0.059,
+    "log_deviation": 1.802,
+    "counted": false
+   },
+   {
+    "company": "21ae5756",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.664,
+    "stage1_median": 1.188,
+    "contraction": 0.685,
+    "log_deviation": 0.337,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_pmax_spend",
+    "app_median": 2.538,
+    "stage1_median": 3.352,
+    "contraction": 0.747,
+    "log_deviation": 0.278,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_shopping_spend",
+    "app_median": 2.055,
+    "stage1_median": 2.824,
+    "contraction": 0.667,
+    "log_deviation": 0.318,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_search_spend",
+    "app_median": 1.908,
+    "stage1_median": 1.739,
+    "contraction": 0.288,
+    "log_deviation": 0.093,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.288,
+    "stage1_median": 0.719,
+    "contraction": 0.565,
+    "log_deviation": 0.584,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_search_spend",
+    "app_median": 1.543,
+    "stage1_median": 0.73,
+    "contraction": 0.479,
+    "log_deviation": 0.749,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_pmax_spend",
+    "app_median": 2.472,
+    "stage1_median": 3.378,
+    "contraction": 0.704,
+    "log_deviation": 0.312,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_video_spend",
+    "app_median": 1.774,
+    "stage1_median": 2.985,
+    "contraction": 0.185,
+    "log_deviation": 0.52,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_shopping_spend",
+    "app_median": 1.898,
+    "stage1_median": 1.573,
+    "contraction": 0.065,
+    "log_deviation": 0.188,
+    "counted": false
+   }
+  ],
+  "counted": 8,
+  "within": 1
+ },
+ "d17": {
+  "company:cbfad6a9": {
+   "passed": false,
+   "seconds": 1047,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.003,
+    "ess_bulk": 1201,
+    "ess_tail": 1811,
+    "passed": true
+   }
+  },
+  "company:21ae5756": {
+   "passed": true,
+   "seconds": 373,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.001,
+    "ess_bulk": 1328,
+    "ess_tail": 1799,
+    "passed": true
+   }
+  },
+  "company:672c53b9": {
+   "passed": false,
+   "seconds": 887,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.004,
+    "ess_bulk": 959,
+    "ess_tail": 1351,
+    "passed": true
+   }
+  },
+  "synthetic:0": {
+   "passed": true,
+   "seconds": 764,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.004,
+    "ess_bulk": 1447,
+    "ess_tail": 1808,
+    "passed": true
+   }
+  },
+  "repro:0": {
+   "passed": true,
+   "seconds": 860,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.004,
+    "ess_bulk": 1447,
+    "ess_tail": 1808,
+    "passed": true
+   }
+  },
+  "synthetic:1": {
+   "passed": true,
+   "seconds": 756,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1665,
+    "ess_tail": 2294,
+    "passed": true
+   }
+  },
+  "synthetic:2": {
+   "passed": true,
+   "seconds": 718,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.0,
+    "ess_bulk": 1558,
+    "ess_tail": 1930,
+    "passed": true
+   }
+  },
+  "synthetic:3": {
+   "passed": true,
+   "seconds": 622,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.0,
+    "ess_bulk": 1255,
+    "ess_tail": 1703,
+    "passed": true
+   }
+  },
+  "synthetic:4": {
+   "passed": true,
+   "seconds": 515,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.0,
+    "ess_bulk": 1932,
+    "ess_tail": 2220,
+    "passed": true
+   }
+  },
+  "synthetic:5": {
+   "passed": true,
+   "seconds": 492,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.001,
+    "ess_bulk": 1960,
+    "ess_tail": 2258,
+    "passed": true
+   }
+  },
+  "synthetic:6": {
+   "passed": true,
+   "seconds": 739,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.005,
+    "ess_bulk": 1361,
+    "ess_tail": 1775,
+    "passed": true
+   }
+  },
+  "synthetic:7": {
+   "passed": true,
+   "seconds": 481,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1831,
+    "ess_tail": 2076,
+    "passed": true
+   }
+  },
+  "synthetic:8": {
+   "passed": true,
+   "seconds": 522,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1410,
+    "ess_tail": 1959,
+    "passed": true
+   }
+  },
+  "synthetic:9": {
+   "passed": true,
+   "seconds": 560,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.006,
+    "ess_bulk": 1403,
+    "ess_tail": 1940,
+    "passed": true
+   }
+  }
+ },
+ "recovery": {
+  "pairs": 30,
+  "covered": 30,
+  "share": 1.0,
+  "needed": 0.8
+ },
+ "repro": {
+  "max_abs_diff_mean_roi": 0.0,
+  "passed": true
+ }
+}

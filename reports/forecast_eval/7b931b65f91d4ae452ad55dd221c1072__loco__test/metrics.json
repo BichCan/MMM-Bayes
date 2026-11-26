@@ -1,0 +1,207 @@
+{
+ "company": "7b931b65f91d4ae452ad55dd221c1072",
+ "prior": "loco",
+ "split": "test",
+ "seed": 2026,
+ "sampler": {
+  "chains": 4,
+  "warmup": 1000,
+  "draws": 1000,
+  "target_accept": 0.99
+ },
+ "git_commit": "aa0ac1dab6db003ba4d33ddaaaa9b7e7d5557b42",
+ "seconds": 444,
+ "fit_window": [
+  "2020-06-14",
+  "2023-12-04",
+  1269
+ ],
+ "horizon": [
+  "2023-12-05",
+  "2024-06-02",
+  181
+ ],
+ "d17": {
+  "passed": true,
+  "rhat": {
+   "value": 1.004,
+   "threshold": 1.01,
+   "passed": true
+  },
+  "ess": {
+   "value": 714,
+   "threshold": 400,
+   "passed": true
+  },
+  "divergences": {
+   "value": 0,
+   "threshold": 0,
+   "passed": true
+  }
+ },
+ "worst_parameters": [
+  {
+   "name": "Bão hòa (độ dốc) · google_search_spend",
+   "rhat": 1.002,
+   "ess_bulk": 1195,
+   "ess_tail": 714,
+   "passed": true
+  },
+  {
+   "name": "ROI · google_search_spend",
+   "rhat": 1.002,
+   "ess_bulk": 1357,
+   "ess_tail": 741,
+   "passed": true
+  },
+  {
+   "name": "Adstock (tốc độ giảm) · google_search_spend",
+   "rhat": 1.003,
+   "ess_bulk": 1956,
+   "ess_tail": 1326,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 9",
+   "rhat": 1.003,
+   "ess_bulk": 1436,
+   "ess_tail": 2057,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 2",
+   "rhat": 1.004,
+   "ess_bulk": 1554,
+   "ess_tail": 1991,
+   "passed": true
+  }
+ ],
+ "skipped": [
+  "Kênh meta_other_spend (chi dưới 0.1% tổng chi, bị loại khỏi mô hình)"
+ ],
+ "priors": {
+  "google_search_spend": {
+   "source": "learned",
+   "median": 2.3209295732042317,
+   "hdi_low": 0.263115347459584,
+   "hdi_high": 20.500591769796547,
+   "mu": 0.8419677835334545,
+   "sigma": 1.1577927995759045,
+   "fallback_reason": null
+  },
+  "google_shopping_spend": {
+   "source": "learned",
+   "median": 2.830388755224625,
+   "hdi_low": 0.32771478601160164,
+   "hdi_high": 25.494342791130702,
+   "mu": 1.0404140715581662,
+   "sigma": 1.1573812280559057,
+   "fallback_reason": null
+  },
+  "google_pmax_spend": {
+   "source": "learned",
+   "median": 3.3100555348458065,
+   "hdi_low": 0.38520836859669605,
+   "hdi_high": 29.515643582150492,
+   "mu": 1.1969649671472593,
+   "sigma": 1.1533469664212748,
+   "fallback_reason": null
+  },
+  "google_display_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": "Kênh chiếm dưới 1% tổng chi."
+  },
+  "google_video_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": "Kênh chiếm dưới 1% tổng chi."
+  },
+  "meta_facebook_spend": {
+   "source": "learned",
+   "median": 1.7029498545269832,
+   "hdi_low": 0.1909094120159802,
+   "hdi_high": 14.631379819481959,
+   "mu": 0.5323619558723849,
+   "sigma": 1.153409030051478,
+   "fallback_reason": null
+  },
+  "meta_instagram_spend": {
+   "source": "learned",
+   "median": 2.280194146025015,
+   "hdi_low": 0.24659080164355562,
+   "hdi_high": 21.157227378428544,
+   "mu": 0.8242605911065011,
+   "sigma": 1.1834148210533362,
+   "fallback_reason": null
+  },
+  "meta_other_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": "Tên kênh không khớp rõ với kênh nào trong dữ liệu học được."
+  }
+ },
+ "roi": {
+  "google_search_spend": {
+   "median": 4.617691043517775,
+   "q03": 2.3773996952067393,
+   "q97": 15.550008260225175
+  },
+  "google_shopping_spend": {
+   "median": 2.2729939977254343,
+   "q03": 0.568731288290304,
+   "q97": 6.255313710822916
+  },
+  "google_pmax_spend": {
+   "median": 2.4791757507806036,
+   "q03": 1.961127269298686,
+   "q97": 3.0607252359910824
+  },
+  "google_display_spend": {
+   "median": 1.9815574628107255,
+   "q03": 1.240488929060394,
+   "q97": 3.231258943553362
+  },
+  "google_video_spend": {
+   "median": 1.9993091229179425,
+   "q03": 1.2362944814520533,
+   "q97": 3.2377554820937626
+  },
+  "meta_facebook_spend": {
+   "median": 2.5955580307939945,
+   "q03": 2.0208534871914217,
+   "q97": 3.242471291315614
+  },
+  "meta_instagram_spend": {
+   "median": 9.509545199819005,
+   "q03": 7.557389186202319,
+   "q97": 11.515513008796608
+  }
+ },
+ "metrics": {
+  "n_days": 181,
+  "mean_actual": 7704.123216192896,
+  "crps_mean": 1682.7353580215424,
+  "crps_rel": 0.21842009931573894,
+  "cov80": 0.6243093922651933,
+  "cov94": 0.7955801104972375,
+  "mae_median": 2209.538776924957,
+  "wape_median": 0.28679951175765755,
+  "total_actual": 1394446.302130914,
+  "total_pred_median": 1203046.8901981125,
+  "total_bias_pct": -13.725835956559662,
+  "total_in_94": true
+ }
+}

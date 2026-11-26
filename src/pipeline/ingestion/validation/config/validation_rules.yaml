@@ -1,0 +1,54 @@
+# Validation thresholds and rules
+
+thresholds:
+  max_missing_pct_required: 5
+  max_missing_pct_optional: 50
+  outlier_iqr_multiplier: 3
+  correlation_warning: 0.95
+  correlation_error: 0.99
+  zero_inflation_warning: 80
+  skewness_warning: 5
+
+# Unique key for integrity check (phase-aware)
+unique_key:
+  full:
+    - timeseries_id
+    - date
+  partial:
+    - timeseries_id
+    - date
+  missing_key_behavior: "skip_with_warning"
+
+# Date validation
+date_validation:
+  column: "date"
+  min_date: "2015-01-01"
+  max_date: "2030-12-31"
+  expected_interval_days: 7
+  gap_tolerance_multiplier: 1.5
+
+# Business rules
+business_rules:
+  non_negative_fields:
+    - "*_spend"
+    - "all_purchases"
+    - "all_purchases_original_price"
+
+  positive_fields:
+    - "all_purchases"
+
+  aggregate_consistency:
+    - aggregate: "meta_spend"
+      components:
+        - meta_facebook_spend
+        - meta_instagram_spend
+      tolerance: 0.10
+
+    - aggregate: "google_total_spend"
+      components:
+        - google_search_spend
+        - google_shopping_spend
+        - google_pmax_spend
+        - google_display_spend
+        - google_video_spend
+      tolerance: 0.10

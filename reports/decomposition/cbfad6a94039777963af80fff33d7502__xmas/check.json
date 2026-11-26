@@ -1,0 +1,84 @@
+{
+  "prior": "default",
+  "seconds": 286,
+  "n_days": 1052,
+  "events": [
+    "Black Friday",
+    "Thanksgiving – Cyber Monday",
+    "Christmas (1/12 – 26/12)"
+  ],
+  "event_sd": 0.3,
+  "fitted_over_actual": 0.8542046687985697,
+  "coverage94": 0.9372623574144486,
+  "max_abs_diff_sum_vs_fitted": 3.637978807091713e-12,
+  "channels": [
+    "google_search_spend",
+    "google_shopping_spend",
+    "google_pmax_spend",
+    "google_display_spend",
+    "google_video_spend",
+    "meta_facebook_spend"
+  ],
+  "seed": 2026,
+  "sampler": {
+    "chains": 4,
+    "warmup": 1000,
+    "draws": 1000,
+    "target_accept": 0.99
+  },
+  "d17": {
+    "passed": true,
+    "rhat": {
+      "value": 1.005,
+      "threshold": 1.01,
+      "passed": true
+    },
+    "ess": {
+      "value": 1094,
+      "threshold": 400,
+      "passed": true
+    },
+    "divergences": {
+      "value": 0,
+      "threshold": 0,
+      "passed": true
+    }
+  },
+  "worst_parameters": [
+    {
+      "name": "Bão hòa (độ dốc) · google_pmax_spend",
+      "rhat": 1.003,
+      "ess_bulk": 1663,
+      "ess_tail": 1094,
+      "passed": true
+    },
+    {
+      "name": "Adstock (tốc độ giảm) · google_search_spend",
+      "rhat": 1.005,
+      "ess_bulk": 2203,
+      "ess_tail": 1342,
+      "passed": true
+    },
+    {
+      "name": "Hệ số chặn",
+      "rhat": 1.003,
+      "ess_bulk": 1418,
+      "ess_tail": 1906,
+      "passed": true
+    },
+    {
+      "name": "Trend · nút 3",
+      "rhat": 1.002,
+      "ess_bulk": 1541,
+      "ess_tail": 2008,
+      "passed": true
+    },
+    {
+      "name": "Trend · nút 10",
+      "rhat": 1.004,
+      "ess_bulk": 1543,
+      "ess_tail": 2091,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# DQC thresholds configuration
+
+completeness:
+  missing_warning_pct: 5.0
+  missing_critical_pct: 20.0
+
+consistency:
+  date_column: "date"
+  expected_interval_days: 7
+  gap_tolerance_multiplier: 1.5
+  date_range:
+    min: "2015-01-01"
+    max: "2030-12-31"
+  cross_column_rules:
+    - name: "non_negative_spend"
+      field_pattern: "*_spend"
+      condition: ">= 0"
+      severity: "critical"
+    - name: "positive_sales"
+      field: "all_purchases"
+      condition: "> 0"
+      severity: "critical"
+
+distribution:
+  skewness_warning: 3.0
+  skewness_critical: 5.0
+  zero_inflation_warning: 80.0
+  zero_inflation_critical: 95.0
+  cv_warning: 3.0
+  known_zero_inflated_fields:
+    - holiday
+    - promotion_flag
+
+scoring:
+  weights:
+    completeness: 0.40
+    consistency: 0.35
+    distribution: 0.25
+  min_passing_score: 70.0

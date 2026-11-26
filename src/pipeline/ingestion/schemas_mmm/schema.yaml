@@ -1,0 +1,652 @@
+
+metadata:
+  name: "MMM Standard Schema"
+  version: "1.1.0"
+  description: "Schema cho pipeline MMM Bayesian hierarchical"
+  author: "Flaschenpost SE / MMM Team"
+
+types:
+  string: "Chuỗi ký tự"
+  integer: "Số nguyên"
+  float: "Số thực"
+  date: "Ngày tháng ISO format YYYY-MM-DD"
+  boolean: "Đúng/Sai"
+  category: "Phân loại"
+
+fields:
+
+  organisation_id:
+    type: string
+    required: false
+    required_after_metadata: true
+    required_in_csv: false
+    source: "database"
+    description: "ID tổ chức/doanh nghiệp"
+    example: "ORG001"
+    aliases:
+      - organisationid
+      - organizationid
+      - orgid
+      - organisation
+      - organization
+      - companyid
+      - brandid
+      - clientid
+      - tochuc
+      - matochuc
+
+  timeseries_id:
+    type: string
+    required: false
+    description: "ID chuỗi thời gian (nếu có nhiều series)"
+    example: "TS001"
+    aliases:
+      - timeseriesid
+      - mmmtimeseriesid
+      - timeseries
+      - tsid
+      - seriesid
+      - idchuoi
+      - machuoi
+
+  territory:
+    type: string
+    required: false
+    description: "Khu vực địa lý"
+    example: "North"
+    aliases:
+      - geo
+      - territory
+      - territoryname
+      - region
+      - regionname
+      - vung
+      - khuvuc
+      - area
+      - market
+      - country
+      - quocgia
+      - location
+      - dialy
+
+  vertical:
+    type: category
+    required: false
+    required_after_metadata: true
+    required_in_csv: false
+    source: "database"
+    description: "Ngành"
+    example: "Retail"
+    aliases:
+      - vertical
+      - industry
+      - sector
+      - nganh
+      - nganhhang
+      - linhvuc
+      - organisationvertical
+      - organizationvertical
+      - orgvertical
+
+  subvertical:
+    type: category
+    required: false
+    required_after_metadata: true
+    required_in_csv: false
+    source: "database"
+    description: "Ngành phụ"
+    example: "E-commerce"
+    aliases:
+      - subvertical
+      - subindustry
+      - subsector
+      - subnganh
+      - phannganh
+      - danhmuc
+      - organisationsubvertical
+      - organizationsubvertical
+      - orgsubvertical
+
+  currency:
+    type: string
+    required: false
+    required_after_metadata: true
+    required_in_csv: false
+    source: "database"
+    description: "Đơn vị tiền tệ (ISO 4217)"
+    example: "VND"
+    aliases:
+      - currency
+      - curr
+      - tiente
+      - donvitien
+      - unitcurrency
+      - isocurrency
+      - currencycode
+      - currcode
+      - isocode
+
+  # ===== THỜI GIAN =====
+  date:
+    type: date
+    required: true
+    description: "Ngày/tuần/tháng của observation"
+    example: "2024-01-01"
+    format: "YYYY-MM-DD"
+    aliases:
+      - date
+      - dateday
+      - day
+      - ngay
+      - ngaythang
+      - thoigian
+      - time
+      - period
+      - reportingdate
+      - reportingday
+      - week
+      - tuan
+      - month
+      - thang
+      - year
+      - nam
+
+  # ===== KẾT QUẢ =====
+  all_purchases:
+    type: float
+    required: true
+    description: "Tổng doanh thu/đơn hàng/chuyển đổi"
+    unit: "VND"
+    min: 0
+    aliases:
+      - allpurchases
+      - purchases
+      - totalpurchases
+      - revenue
+      - totalrevenue
+      - sales
+      - totalsales
+      - doanhthu
+      - conversions
+      - totalconversions
+      - orders
+      - totalorders
+      - transactions
+      - gmv
+      - turnover
+
+  all_purchases_original_price:
+    type: float
+    required: false
+    description: "Doanh thu giá gốc"
+    unit: "VND"
+    min: 0
+    aliases:
+      - allpurchasesoriginalprice
+      - originalprice
+      - grossrevenue
+      - grosssales
+      - listprice
+      - baseprice
+      - giagoc
+      - doanhthugoc
+      - giantiemyet
+
+  all_purchases_gross_discount:
+    type: float
+    required: false
+    description: "Tổng giảm giá"
+    unit: "VND"
+    min: 0
+    aliases:
+      - allpurchasesgrossdiscount
+      - grossdiscount
+      - discount
+      - totaldiscount
+      - discountamount
+      - giamgia
+      - chietkhau
+      - giamgiatong
+
+  # ===== MEDIA SPEND - GOOGLE =====
+  google_search_spend:
+    type: float
+    required: false
+    description: "Chi tiêu Google Search"
+    unit: "VND"
+    min: 0
+    aliases:
+      - googlesearchspend
+      - googlepaidsearchspend
+      - googlesearchcost
+      - googleadssearchspend
+      - paidsearchspend
+      - searchspend
+      - googlesearch
+      - gsearchspend
+      - ggsearchspend
+      - chitieugooglesearch
+
+  google_shopping_spend:
+    type: float
+    required: false
+    description: "Chi tiêu Google Shopping"
+    unit: "VND"
+    min: 0
+    aliases:
+      - googleshoppingspend
+      - googleshoppingcost
+      - googleshoppingadsspend
+      - shoppingspend
+      - shoppingcampaignspend
+      - gshoppingspend
+      - ggshoppingspend
+      - chitieugoogleshopping
+
+  google_pmax_spend:
+    type: float
+    required: false
+    description: "Chi tiêu Google Performance Max"
+    unit: "VND"
+    min: 0
+    aliases:
+      - googlepmaxspend
+      - googlepmax
+      - pmaxspend
+      - performancemaxspend
+      - googleperformancemaxspend
+      - pmaxcost
+      - gpmaxspend
+      - ggpmaxspend
+      - chitieugooglepmax
+      - chitieuperformancemax
+
+
+  google_display_spend:
+    type: float
+    required: false
+    source: "dataset"
+    required_in_csv: false
+    description: "Chi tiêu Google Display"
+    unit: "VND"
+    min: 0
+    aliases:
+      - googledisplayspend
+      - googledisplay
+      - displayspend
+      - display
+      - gdisplayspend
+      - ggdisplayspend
+      - chitieugoogledisplay
+
+  google_video_spend:
+    type: float
+    required: false
+    source: "dataset"
+    required_in_csv: false
+    description: "Chi tiêu Google Video (YouTube)"
+    unit: "VND"
+    min: 0
+    aliases:
+      - googlevideospend
+      - googlevideo
+      - videospend
+      - video
+      - youtube
+      - youtubespend
+      - gdvideospend
+      - chitieuvideo
+      - chitieuyoutube
+
+  google_total_spend:
+    type: float
+    required: false
+    description: "Tổng chi tiêu Google"
+    unit: "VND"
+    min: 0
+    aliases:
+      - googletotalspend
+      - googlespend
+      - totalgooglespend
+      - googleadsspend
+      - googleadscost
+      - gspend
+      - ggspend
+      - chitieugoogle
+      - tongchitieugoogle
+
+  # ===== MEDIA SPEND - META 
+  meta_spend:
+    type: float
+    required: false
+    description: "Tổng chi tiêu Meta (aggregate — dùng khi chỉ có tổng)"
+    unit: "VND"
+    min: 0
+    aliases:
+      - metaspend
+      - metacost
+      - metaadsspend
+      - chitieumeta
+      - tongchitieumeta
+
+  meta_facebook_spend:
+    type: float
+    required: false
+    description: "Chi tiêu riêng Facebook"
+    unit: "VND"
+    min: 0
+    aliases:
+      - metafacebookspend
+      - facebookspend
+      - facebookadsspend
+      - fbspend
+      - fbadsspend
+      - chitieufacebook
+
+  meta_instagram_spend:
+    type: float
+    required: false
+    description: "Chi tiêu riêng Instagram"
+    unit: "VND"
+    min: 0
+    aliases:
+      - metainstagramspend
+      - instagramspend
+      - instagramadsspend
+      - igspend
+      - igadsspend
+      - chitieuinstagram
+
+  meta_other_spend:
+    type: float
+    required: false
+    description: "Chi tiêu Meta khác (không phải Facebook/Instagram riêng)"
+    unit: "VND"
+    min: 0
+    aliases:
+      - metaotherspend
+      - metaotherads
+
+  # ===== MEDIA SPEND - KHÁC =====
+  tiktok_spend:
+    type: float
+    required: false
+    description: "Chi tiêu TikTok"
+    unit: "VND"
+    min: 0
+    aliases:
+      - tiktokspend
+      - tiktokcost
+      - tiktokadsspend
+      - ttspend
+      - ttadsspend
+      - tiktokadscost
+      - chitieutiktok
+      - chitieutt
+
+  tv_spend:
+    type: float
+    required: false
+    description: "Chi tiêu TV"
+    unit: "VND"
+    min: 0
+    aliases:
+      - tvspend
+      - televisionspend
+      - tvcost
+      - tvadspend
+      - truyenhinh
+      - chitieutv
+
+  newspaper_spend:
+    type: float
+    required: false
+    description: "Chi tiêu báo chí"
+    unit: "VND"
+    min: 0
+    aliases:
+      - newspaperspend
+      - printspend
+      - newspapercost
+      - baochi
+      - chitieubaochi
+
+  influencer_spend:
+    type: float
+    required: false
+    description: "Chi tiêu influencer/KOL/KOC"
+    unit: "VND"
+    min: 0
+    aliases:
+      - influencerspend
+      - kolspend
+      - kocspend
+      - influencercost
+      - chitieukol
+
+  ott_spend:
+    type: float
+    required: false
+    description: "Chi tiêu OTT (Netflix, Spotify, ...)"
+    unit: "VND"
+    min: 0
+    aliases:
+      - ottspend
+      - ottcost
+      - streamingspend
+      - chitieuott
+
+  radio_spend:
+    type: float
+    required: false
+    description: "Chi tiêu Radio"
+    unit: "VND"
+    min: 0
+    aliases:
+      - radiospend
+      - radiocost
+      - chitieuradio
+
+  outdoor_spend:
+    type: float
+    required: false
+    description: "Chi tiêu OOH/Billboard"
+    unit: "VND"
+    min: 0
+    aliases:
+      - outdoorspend
+      - oohspend
+      - billboardspend
+      - chitieubillboard
+
+  other_media_spend:
+    type: float
+    required: false
+    description: "Chi tiêu các kênh khác"
+    unit: "VND"
+    min: 0
+    aliases:
+      - othermediaspend
+      - otherspend
+      - otheradsspend
+      - miscspend
+      - chitieukhac
+
+  # ===== CONTROLS =====
+  price_index:
+    type: float
+    required: false
+    description: "Chỉ số giá (100 = base)"
+    unit: "index"
+    min: 0
+    aliases:
+      - priceindex
+      - price
+      - gia
+      - giaca
+      - pricelevel
+      - chisogia
+
+  sales_promotion:
+    type: category
+    required: false
+    source: "dataset"
+    required_in_csv: false
+    description: "Loại khuyến mãi"
+    aliases:
+      - salespromotion
+      - sales_promotion
+      - khuyenmai
+      - promotion_type
+    
+  promotion_flag:
+    type: boolean
+    required: false
+    description: "Cờ khuyến mãi (1 = có, 0 = không)"
+    aliases:
+      - promotionflag
+      - promotion
+      - promo
+      - khuyenmai
+      - discountflag
+
+  competitor_spend:
+    type: float
+    required: false
+    description: "Chi tiêu đối thủ (ước tính)"
+    unit: "VND"
+    min: 0
+    aliases:
+      - competitorspend
+      - competitorads
+      - competitor
+      - doithu
+      - chitieudoithu
+
+  seasonality:
+    type: category
+    required: false
+    description: "Mùa vụ"
+    aliases:
+      - seasonality
+      - season
+      - muavu
+      - tinhmuavu
+
+  holiday:
+    type: boolean
+    required: false
+    description: "Ngày lễ (1 = có, 0 = không)"
+    aliases:
+      - holiday
+      - holidays
+      - le
+      - ngayle
+      - tet
+      - festival
+
+# ============================================================
+# DERIVED FIELDS 
+# ============================================================
+derived_fields:
+  day_of_week:
+    type: integer
+    description: "Day of week (0=Monday, 6=Sunday)"
+    source: "computed"
+  year:
+    type: integer
+    description: "Year"
+    source: "computed"
+  day_of_month:
+    type: integer
+    description: "Day of month (1-31)"
+    source: "computed"
+  day_of_year:
+    type: integer
+    description: "Day of year (1-366)"
+    source: "computed"
+  is_weekend:
+    type: integer
+    description: "1 if Saturday/Sunday, 0 otherwise"
+    source: "computed"
+  trend:
+    type: integer
+    description: "Sequential row index (0, 1, 2, ...)"
+    source: "computed"
+  days_since_start:
+    type: integer
+    description: "Days since first observation"
+    source: "computed"
+  weeks_since_start:
+    type: integer
+    description: "Weeks since first observation"
+    source: "computed"
+  doy_sin:
+    type: float
+    description: "Sine encoding of day of year (chu kỳ 365.25 ngày) — mùa vụ lặp lại"
+    source: "computed"
+  doy_cos:
+    type: float
+    description: "Cosine encoding of day of year (chu kỳ 365.25 ngày) — mùa vụ lặp lại"
+    source: "computed"
+  dow_sin:
+    type: float
+    description: "Sine encoding of day of week (chu kỳ 7 ngày)"
+    source: "computed"
+  dow_cos:
+    type: float
+    description: "Cosine encoding of day of week (chu kỳ 7 ngày)"
+    source: "computed"
+  christmas_window:
+    type: integer
+    description: "1 từ 1/12 đến 26/12, 0 otherwise"
+    source: "event_calendar"
+  black_friday_window:
+    type: integer
+    description: "1 từ Thứ Hai tuần Black Friday đến Cyber Monday, 0 otherwise"
+    source: "event_calendar"
+
+# ============================================================
+# VALIDATION RULES
+# ============================================================
+validation_rules:
+  - name: "unique_key"
+    description: "Key (organisation_id, territory, date) phải unique"
+    fields:
+      - organisation_id
+      - territory
+      - date
+
+  - name: "date_continuity"
+    description: "Date phải liên tục, không có gap"
+    field: date
+
+  - name: "non_negative_spend"
+    description: "Tất cả media spend phải >= 0"
+    applies_to: "*_spend"
+
+  - name: "currency_consistency"
+    description: "Tất cả trường tiền tệ phải cùng đơn vị"
+    fields:
+      - all_purchases
+      - "*_spend"
+
+  - name: "required_fields_present"
+    description: "Tất cả trường bắt buộc phải có mặt"
+    fields:
+      - organisation_id
+      - territory
+      - date
+      - all_purchases
+# ============================================================
+# EXCLUDED SOURCE COLUMNS
+# Cột raw bị loại có chủ đích (không mang nhiệm vụ trong mô hình).
+# Được ghi nhận trong báo cáo mapping, không đi vào bản processed.
+# ============================================================
+excluded_source_columns:
+  - DIRECT_CLICKS
+  - BRANDED_SEARCH_CLICKS
+  - ORGANIC_SEARCH_CLICKS
+  - EMAIL_CLICKS
+  - REFERRAL_CLICKS
+  - ALL_OTHER_CLICKS

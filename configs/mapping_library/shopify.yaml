@@ -1,0 +1,16 @@
+name: shopify
+platform: shopify
+description: Mapping template chuẩn cho dữ liệu bán hàng xuất từ Shopify
+mapping:
+  date:
+    - Day
+    - Date
+    - Order Date
+  revenue:
+    - Total Sales
+    - Net Sales
+    - Gross Sales
+  orders:
+    - Orders
+    - Order Quantity
+    - Total Orders

@@ -1,0 +1,104 @@
+[
+ {
+  "company": "1f064c830243a1e4f6cb97856b63a76e",
+  "median_y_train": 1972.0,
+  "n_draws": 2000,
+  "share_in_0_2x_5x": 0.946,
+  "share_negative_level": 0.023,
+  "level_q05": 334.3600934824713,
+  "level_q50": 2117.1301849995134,
+  "level_q95": 3756.1867579198465,
+  "channels": [
+   "google_search_spend",
+   "google_shopping_spend",
+   "google_pmax_spend",
+   "google_display_spend",
+   "meta_facebook_spend",
+   "meta_instagram_spend"
+  ]
+ },
+ {
+  "company": "7b931b65f91d4ae452ad55dd221c1072",
+  "median_y_train": 9954.609747522001,
+  "n_draws": 2000,
+  "share_in_0_2x_5x": 0.795,
+  "share_negative_level": 0.1135,
+  "level_q05": -2323.279810908885,
+  "level_q50": 6070.6693101706405,
+  "level_q95": 14495.101323547946,
+  "channels": [
+   "google_search_spend",
+   "google_shopping_spend",
+   "google_pmax_spend",
+   "google_display_spend",
+   "google_video_spend",
+   "meta_facebook_spend",
+   "meta_instagram_spend"
+  ]
+ },
+ {
+  "company": "79d11f29f8848fc8589385ace51d7a98",
+  "median_y_train": 62899.3244296545,
+  "n_draws": 2000,
+  "share_in_0_2x_5x": 0.7745,
+  "share_negative_level": 0.1285,
+  "level_q05": -15699.871174773165,
+  "level_q50": 36655.83153852933,
+  "level_q95": 89111.2264563366,
+  "channels": [
+   "google_search_spend",
+   "google_shopping_spend",
+   "google_pmax_spend",
+   "meta_facebook_spend",
+   "meta_instagram_spend"
+  ]
+ },
+ {
+  "company": "d8b130f0c4354657f62e8bf34db4939b",
+  "median_y_train": 1930.855,
+  "n_draws": 2000,
+  "share_in_0_2x_5x": 0.7385,
+  "share_negative_level": 0.149,
+  "level_q05": -573.0842389851898,
+  "level_q50": 1045.5521425552627,
+  "level_q95": 2684.793304817125,
+  "channels": [
+   "google_search_spend",
+   "google_display_spend",
+   "meta_facebook_spend"
+  ]
+ },
+ {
+  "company": "2503bb38f4348c75a2a5242ad0eeb5a8",
+  "median_y_train": 1963.5149999999999,
+  "n_draws": 2000,
+  "share_in_0_2x_5x": 0.8085,
+  "share_negative_level": 0.1055,
+  "level_q05": -385.49992370824407,
+  "level_q50": 1285.4798992993342,
+  "level_q95": 2843.923072111486,
+  "channels": [
+   "google_search_spend",
+   "google_shopping_spend",
+   "google_pmax_spend",
+   "google_display_spend",
+   "meta_facebook_spend"
+  ]
+ },
+ {
+  "company": "2d84710b67b855c77053d82382d354f8",
+  "median_y_train": 18161.08,
+  "n_draws": 2000,
+  "share_in_0_2x_5x": 0.744,
+  "share_negative_level": 0.1395,
+  "level_q05": -5738.652351858646,
+  "level_q50": 9867.853066092512,
+  "level_q95": 24849.796364398644,
+  "channels": [
+   "google_search_spend",
+   "google_shopping_spend",
+   "google_pmax_spend",
+   "google_display_spend"
+  ]
+ }
+]

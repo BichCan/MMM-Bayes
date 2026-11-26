@@ -1,0 +1,149 @@
+{
+  "precommit": {
+    "checked": true,
+    "commit": "d37ad81ce3441d1332161f4e16ed1953bb88330c 2026-11-13T11:14:45+07:00",
+    "dirty": ""
+  },
+  "variant": "structure_channel_only",
+  "part": 2,
+  "companies": [
+    "1456bfb123319921c5292bc80352ad39",
+    "21ae5756595080e735f52426db421505",
+    "2677651d9d592a1cfa311552d7bdc8be",
+    "3340d86d751fe8213235565e69512aa2",
+    "614bac1a43db22d80b52624c920685c7",
+    "672c53b9737cabcda47d2e2132db9239",
+    "6be017619bfb9354aaa747f6c2dca447",
+    "79d11f29f8848fc8589385ace51d7a98",
+    "826fd57057c52458a1f77cae4e3e6c67",
+    "c03056f30852c0cf2e0ae70140a1c62d",
+    "cab85a013b0f48c01acf562fb8107ee7",
+    "ce3eafeb86f73c68937e4a188173247c",
+    "d8b130f0c4354657f62e8bf34db4939b",
+    "f7493de0a760f84888105af70245bed3"
+  ],
+  "redo": null,
+  "opts": {
+    "min_spend_share": 0.01,
+    "exclude_contraction_c": null,
+    "clamp_prior_quantiles": [
+      0.005,
+      0.995
+    ],
+    "roi_floor": 0.001,
+    "gmm_kmax": 4,
+    "hdi_prob": 0.94,
+    "industry_effect": "random",
+    "covariate": "log_spend_share",
+    "noise": "normal",
+    "noise_nu": 4,
+    "sigma_prior": "halfnormal",
+    "structure": {
+      "industry": false,
+      "channel": true,
+      "cell": false,
+      "company": false
+    },
+    "tau_industry_prior": "halfnormal",
+    "priors": {
+      "mu0": [
+        0.0,
+        1.5
+      ],
+      "tau_industry": 0.5,
+      "tau_channel": 1.0,
+      "tau_cell": 0.5,
+      "tau_company": 0.5,
+      "b_spend": 0.5,
+      "sigma": 1.0,
+      "industry_fixed_sd": 1.0
+    },
+    "sampler": {
+      "chains": 4,
+      "tune": 1000,
+      "draws": 2000,
+      "target_accept": 0.99,
+      "random_seed": 2026
+    },
+    "sensitivity": {
+      "structure_pooled": {
+        "structure": {
+          "industry": false,
+          "channel": false,
+          "cell": false,
+          "company": false
+        }
+      },
+      "structure_channel_only": {
+        "structure": {
+          "industry": false,
+          "channel": true,
+          "cell": false,
+          "company": false
+        }
+      },
+      "structure_additive": {
+        "structure": {
+          "industry": true,
+          "channel": true,
+          "cell": false,
+          "company": false
+        }
+      },
+      "structure_no_company": {
+        "structure": {
+          "industry": true,
+          "channel": true,
+          "cell": true,
+          "company": false
+        }
+      },
+      "no_covariate": {
+        "covariate": "none"
+      },
+      "tau_industry_halfcauchy": {
+        "tau_industry_prior": "halfcauchy"
+      },
+      "industry_fixed": {
+        "industry_effect": "fixed"
+      },
+      "student_t": {
+        "noise": "student_t"
+      },
+      "sigma_hn05": {
+        "priors": {
+          "sigma": 0.5
+        }
+      },
+      "sigma_halfcauchy": {
+        "sigma_prior": "halfcauchy",
+        "priors": {
+          "sigma": 1.0
+        }
+      },
+      "mu0_wide": {
+        "priors": {
+          "mu0": [
+            0.0,
+            3.0
+          ]
+        }
+      },
+      "spend_0005": {
+        "min_spend_share": 0.005
+      },
+      "spend_002": {
+        "min_spend_share": 0.02
+      },
+      "contraction_c005": {
+        "exclude_contraction_c": 0.05
+      },
+      "contraction_c010": {
+        "exclude_contraction_c": 0.1
+      },
+      "contraction_c020": {
+        "exclude_contraction_c": 0.2
+      }
+    }
+  }
+}

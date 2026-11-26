@@ -1,0 +1,30 @@
+name: generic
+platform: generic
+description: Mapping template tổng quát cho dữ liệu tiếp thị / MMM
+mapping:
+  date:
+    - date
+    - day
+    - period
+    - time
+  revenue:
+    - revenue
+    - sales
+    - income
+    - gross_sales
+  spend:
+    - spend
+    - cost
+    - marketing_spend
+    - ad_spend
+  conversions:
+    - conversions
+    - orders
+    - purchases
+  impressions:
+    - impressions
+    - views
+    - impr
+  clicks:
+    - clicks
+    - link_clicks

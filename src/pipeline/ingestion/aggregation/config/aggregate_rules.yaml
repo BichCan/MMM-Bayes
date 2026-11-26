@@ -1,0 +1,97 @@
+# =============================================================================
+# aggregate_rules.yaml
+# Aggregation rules for MMM double-counting detection
+# =============================================================================
+#
+# STRUCTURE:
+#   aggregates:
+#     <aggregate_field>:
+#       components:
+#         - <component_field>
+#       default_action: keep_aggregate | keep_components
+#
+# HOW TO ADD NEW RULES:
+#   1. Add a new key under aggregates: using the schema field name.
+#   2. List all known component schema field names under components:.
+#   3. Set default_action to keep_aggregate or keep_components.
+#
+# =============================================================================
+
+aggregates:
+
+  meta_spend:
+    components:
+      - meta_facebook_spend
+      - meta_instagram_spend
+    default_action: keep_aggregate
+
+  google_total_spend:
+    components:
+      - google_search_spend
+      - google_shopping_spend
+      - google_pmax_spend
+      - google_display_spend
+      - google_video_spend
+      - google_ads_spend
+    default_action: keep_aggregate
+
+  google_ads_spend:
+    components:
+      - google_search_spend
+      - google_shopping_spend
+      - google_pmax_spend
+    default_action: keep_aggregate
+
+  tiktok_total_spend:
+    components:
+      - tiktok_video_spend
+      - tiktok_spark_spend
+      - tiktok_pangle_spend
+    default_action: keep_aggregate
+
+  programmatic_spend:
+    components:
+      - dv360_spend
+      - ttd_spend
+      - xandr_spend
+    default_action: keep_aggregate
+
+  tv_total_spend:
+    components:
+      - tv_spend
+      - ott_spend
+      - ctv_spend
+    default_action: keep_aggregate
+
+  digital_total_spend:
+    components:
+      - meta_spend
+      - google_total_spend
+      - tiktok_total_spend
+      - youtube_spend
+      - programmatic_spend
+    default_action: keep_components
+
+
+# =============================================================================
+# True duplicate detection (Rule 3)
+# =============================================================================
+duplicate_detection:
+  correlation_threshold: 0.99
+  compare_only_numeric: true
+
+
+# =============================================================================
+# Subset / Superset detection (Rule 4)
+# =============================================================================
+subset_detection:
+  sum_residual_tolerance: 0.01
+  correlation_threshold: 0.98
+
+
+# =============================================================================
+# Strict mode
+# =============================================================================
+# When true, Rule 1 violations raise AggregationError at runtime.
+# When false, Rule 1 violations are logged as warnings.
+strict_mode: false

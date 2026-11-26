@@ -1,0 +1,193 @@
+{
+ "company": "1f064c830243a1e4f6cb97856b63a76e",
+ "prior": "loco",
+ "split": "val",
+ "seed": 2026,
+ "sampler": {
+  "chains": 4,
+  "warmup": 1000,
+  "draws": 1000,
+  "target_accept": 0.99
+ },
+ "git_commit": "1f93eca325affa1c7cd95b1db848c68fe878eacd",
+ "seconds": 332,
+ "fit_window": [
+  "2020-02-05",
+  "2023-09-01",
+  1305
+ ],
+ "horizon": [
+  "2023-09-02",
+  "2023-11-30",
+  90
+ ],
+ "d17": {
+  "passed": true,
+  "rhat": {
+   "value": 1.007,
+   "threshold": 1.01,
+   "passed": true
+  },
+  "ess": {
+   "value": 902,
+   "threshold": 400,
+   "passed": true
+  },
+  "divergences": {
+   "value": 0,
+   "threshold": 0,
+   "passed": true
+  }
+ },
+ "worst_parameters": [
+  {
+   "name": "Adstock (tốc độ giảm) · meta_facebook_spend",
+   "rhat": 1.002,
+   "ess_bulk": 1501,
+   "ess_tail": 902,
+   "passed": true
+  },
+  {
+   "name": "Bão hòa (độ dốc) · meta_facebook_spend",
+   "rhat": 1.001,
+   "ess_bulk": 1362,
+   "ess_tail": 995,
+   "passed": true
+  },
+  {
+   "name": "Hệ số chặn",
+   "rhat": 1.007,
+   "ess_bulk": 1199,
+   "ess_tail": 1622,
+   "passed": true
+  },
+  {
+   "name": "σ tương đối (nhiễu)",
+   "rhat": 1.002,
+   "ess_bulk": 1232,
+   "ess_tail": 1923,
+   "passed": true
+  },
+  {
+   "name": "ROI · meta_facebook_spend",
+   "rhat": 1.002,
+   "ess_bulk": 1255,
+   "ess_tail": 1396,
+   "passed": true
+  }
+ ],
+ "skipped": [
+  "Kênh meta_other_spend (chi dưới 0.1% tổng chi, bị loại khỏi mô hình)"
+ ],
+ "priors": {
+  "google_search_spend": {
+   "source": "learned",
+   "median": 2.635420238065386,
+   "hdi_low": 0.28655581766347776,
+   "hdi_high": 22.82579016135413,
+   "mu": 0.969042652414011,
+   "sigma": 1.1636663955013078,
+   "fallback_reason": null
+  },
+  "google_shopping_spend": {
+   "source": "learned",
+   "median": 2.751506222850877,
+   "hdi_low": 0.32280302943183303,
+   "hdi_high": 23.378640593229193,
+   "mu": 1.0121484791363717,
+   "sigma": 1.138366764520128,
+   "fallback_reason": null
+  },
+  "google_pmax_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": "Kênh chiếm dưới 1% tổng chi."
+  },
+  "google_display_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": "Kênh chiếm dưới 1% tổng chi."
+  },
+  "meta_facebook_spend": {
+   "source": "learned",
+   "median": 1.8419570516967996,
+   "hdi_low": 0.2097891755298441,
+   "hdi_high": 16.03109684030602,
+   "mu": 0.6108286214357741,
+   "sigma": 1.1526269449996418,
+   "fallback_reason": null
+  },
+  "meta_instagram_spend": {
+   "source": "learned",
+   "median": 2.647137120211896,
+   "hdi_low": 0.29279266758109707,
+   "hdi_high": 22.772382037905345,
+   "mu": 0.9734787240233773,
+   "sigma": 1.1573203155827558,
+   "fallback_reason": null
+  },
+  "meta_other_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": "Tên kênh không khớp rõ với kênh nào trong dữ liệu học được."
+  }
+ },
+ "roi": {
+  "google_search_spend": {
+   "median": 0.8406779985813484,
+   "q03": 0.14638779046055322,
+   "q97": 3.2013938605598917
+  },
+  "google_shopping_spend": {
+   "median": 2.3598415971160684,
+   "q03": 1.2401117717222154,
+   "q97": 4.124151571894399
+  },
+  "google_pmax_spend": {
+   "median": 1.9498544831574265,
+   "q03": 1.2622052677289195,
+   "q97": 3.016811752939696
+  },
+  "google_display_spend": {
+   "median": 1.9743980955111327,
+   "q03": 1.228219159303723,
+   "q97": 3.204607078910934
+  },
+  "meta_facebook_spend": {
+   "median": 1.4380804355274044,
+   "q03": 0.9776837312259692,
+   "q97": 1.9220655363082364
+  },
+  "meta_instagram_spend": {
+   "median": 2.0105675420236024,
+   "q03": 1.4637334275054754,
+   "q97": 2.5885105524584953
+  }
+ },
+ "metrics": {
+  "n_days": 90,
+  "mean_actual": 2545.617778754411,
+  "crps_mean": 864.5030820951108,
+  "crps_rel": 0.33960443288470366,
+  "cov80": 0.7555555555555555,
+  "cov94": 0.9888888888888889,
+  "mae_median": 1237.2657497018238,
+  "wape_median": 0.4860375190761068,
+  "total_actual": 229105.600087897,
+  "total_pred_median": 292025.5884061714,
+  "total_bias_pct": 27.46331311593211,
+  "total_in_94": false
+ }
+}

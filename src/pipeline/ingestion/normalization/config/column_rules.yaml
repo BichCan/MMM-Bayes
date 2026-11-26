@@ -1,0 +1,7 @@
+# Quy tắc dọn cột sau khi chuẩn hóa kiểu dữ liệu (chạy trước validation).
+drop_suffixes:
+  - "_clicks"          # xóa toàn bộ cột kênh organic/clicks
+fill_zero_suffixes:
+  - "_spend"           # chi tiêu thiếu = không chi
+fill_zero_columns:
+  - "all_purchases_gross_discount"

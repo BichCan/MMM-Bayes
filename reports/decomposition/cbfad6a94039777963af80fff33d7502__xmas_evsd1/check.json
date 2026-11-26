@@ -1,0 +1,84 @@
+{
+  "prior": "default",
+  "seconds": 288,
+  "n_days": 1052,
+  "events": [
+    "Black Friday",
+    "Thanksgiving – Cyber Monday",
+    "Christmas (1/12 – 26/12)"
+  ],
+  "event_sd": 1.0,
+  "fitted_over_actual": 0.8803811024412577,
+  "coverage94": 0.9372623574144486,
+  "max_abs_diff_sum_vs_fitted": 3.637978807091713e-12,
+  "channels": [
+    "google_search_spend",
+    "google_shopping_spend",
+    "google_pmax_spend",
+    "google_display_spend",
+    "google_video_spend",
+    "meta_facebook_spend"
+  ],
+  "seed": 2026,
+  "sampler": {
+    "chains": 4,
+    "warmup": 1000,
+    "draws": 1000,
+    "target_accept": 0.99
+  },
+  "d17": {
+    "passed": true,
+    "rhat": {
+      "value": 1.006,
+      "threshold": 1.01,
+      "passed": true
+    },
+    "ess": {
+      "value": 1256,
+      "threshold": 400,
+      "passed": true
+    },
+    "divergences": {
+      "value": 0,
+      "threshold": 0,
+      "passed": true
+    }
+  },
+  "worst_parameters": [
+    {
+      "name": "Hệ số chặn",
+      "rhat": 1.006,
+      "ess_bulk": 1256,
+      "ess_tail": 1846,
+      "passed": true
+    },
+    {
+      "name": "Trend · nút 6",
+      "rhat": 1.005,
+      "ess_bulk": 1326,
+      "ess_tail": 1879,
+      "passed": true
+    },
+    {
+      "name": "Trend · nút 9",
+      "rhat": 1.004,
+      "ess_bulk": 1335,
+      "ess_tail": 1903,
+      "passed": true
+    },
+    {
+      "name": "Trend · nút 3",
+      "rhat": 1.006,
+      "ess_bulk": 1352,
+      "ess_tail": 1925,
+      "passed": true
+    },
+    {
+      "name": "Bão hòa (độ dốc) · google_pmax_spend",
+      "rhat": 1.002,
+      "ess_bulk": 1434,
+      "ess_tail": 1418,
+      "passed": true
+    }
+  ]
+}

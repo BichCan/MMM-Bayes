@@ -1,0 +1,43 @@
+# Feature engineering configuration
+# All features here are DETERMINISTIC (derived from 'date' column only).
+# They do NOT cause data leakage and can be computed before train/test split.
+
+date_column: "date"
+
+# Cột định danh chuỗi: trend, days_since_start, weeks_since_start tính riêng theo từng chuỗi.
+# trend = chỉ số kỳ kể từ ngày bắt đầu của chuỗi (chia cho bước ngày chuẩn của chuỗi), không phải số thứ tự dòng.
+# Với val/test, truyền gốc thời gian của train (time_origins) để dùng chung trục thời gian.
+series_column: "timeseries_id"
+
+# Quyết định mới (xem kế hoạch mapping):
+# - Bỏ month, quarter, week_of_year, month_sin/cos, woy_sin/cos.
+# - Mùa vụ lặp lại dùng doy (chu kỳ năm) và dow (chu kỳ tuần).
+# - Thêm hai cờ sự kiện: Giáng sinh và Black Friday.
+features:
+  # Group A — date derivatives
+  day_of_week: true
+  year: true
+  day_of_month: true
+  day_of_year: true
+
+  # Group B — derived features
+  is_weekend: true
+  trend: true
+  days_since_start: true
+  weeks_since_start: false    # disabled by default
+
+  # Group C — cyclical encoding (mùa vụ lặp lại)
+  doy_sin: true
+  doy_cos: true
+  dow_sin: true
+  dow_cos: true
+
+  # Group D — sự kiện (cờ 0/1, không phụ thuộc năm cụ thể)
+  christmas_window: true
+  black_friday_window: true
+
+# Behavior when feature already exists in df
+on_conflict: "skip"           # "skip" | "overwrite" | "error"
+
+# Behavior when date column missing
+on_missing_date: "error"      # "error" | "skip_all"

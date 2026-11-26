@@ -1,0 +1,594 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="23.54cm" height="16.00cm" viewBox="0 0 2560 1740" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace">
+<style>.nm{font-size:14px;fill:#111}.nn{font-weight:700}.ty{font-size:13px;fill:#444}.nt{font-size:12px;fill:#333}.hd{font-size:16px;font-weight:700;fill:#111}.st{font-size:11px;fill:#555}.bd{font-size:11px;font-weight:700;fill:#111}.st2{font-size:12.5px;fill:#111}.ml{font-size:14px;font-weight:700;fill:#111}.sans{font-family:'Segoe UI',Arial,sans-serif}</style>
+<rect width="2560" height="1740" fill="#fff"/>
+<rect x="876" y="16" width="360" height="270" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="876" y="16" width="360" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="1056.0" y="37" text-anchor="middle" class="hd">users</text>
+<text x="884" y="64.5" class="st2">«PK»</text>
+<text x="948.8" y="64.5" class="nm">user_id : integer</text>
+<text x="884" y="84.5" class="st2">«unique»</text>
+<text x="948.8" y="84.5" class="nm">email : varchar(255)</text>
+<text x="948.8" y="104.5" class="nm">password_hash : varchar(255)</text>
+<text x="948.8" y="124.5" class="nm">full_name : varchar(255) [0..1]</text>
+<text x="948.8" y="144.5" class="nm">is_active : boolean [0..1]</text>
+<text x="948.8" y="164.5" class="nm">is_verified : boolean [0..1]</text>
+<text x="948.8" y="184.5" class="nm">last_login_at : timestamptz [0..1]</text>
+<text x="948.8" y="204.5" class="nm">created_at : timestamptz [0..1]</text>
+<text x="948.8" y="224.5" class="nm">updated_at : timestamptz [0..1]</text>
+<text x="948.8" y="244.5" class="nm">role : varchar(20)</text>
+<line x1="876" y1="256" x2="1236" y2="256" stroke="#111111" stroke-width="1"/>
+<text x="886" y="272" class="nt">{role in (user, admin)}</text>
+<rect x="1356" y="16" width="340" height="320" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="1356" y="16" width="340" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="1526.0" y="37" text-anchor="middle" class="hd">organisations</text>
+<text x="1364" y="64.5" class="st2">«PK»</text>
+<text x="1428.8" y="64.5" class="nm">organisation_id : integer</text>
+<text x="1364" y="84.5" class="st2">«FK»</text>
+<text x="1428.8" y="84.5" class="nm">owner_user_id : integer</text>
+<text x="1428.8" y="104.5" class="nm">name : varchar(255)</text>
+<text x="1364" y="124.5" class="st2">«unique»</text>
+<text x="1428.8" y="124.5" class="nm">slug : varchar(100) [0..1]</text>
+<text x="1428.8" y="144.5" class="nm">description : text [0..1]</text>
+<text x="1428.8" y="164.5" class="nm">vertical : varchar(100)</text>
+<text x="1428.8" y="184.5" class="nm">subvertical : varchar(100)</text>
+<text x="1428.8" y="204.5" class="nm">country : varchar(2) [0..1]</text>
+<text x="1428.8" y="224.5" class="nm">currency : varchar(3) [0..1]</text>
+<text x="1428.8" y="244.5" class="nm">is_active : boolean [0..1]</text>
+<text x="1428.8" y="264.5" class="nm">created_at : timestamptz [0..1]</text>
+<text x="1428.8" y="284.5" class="nm">updated_at : timestamptz [0..1]</text>
+<text x="1364" y="304.5" class="st2">«FK»</text>
+<text x="1428.8" y="304.5" class="nm">vertical_id : integer [0..1]</text>
+<text x="1364" y="324.5" class="st2">«FK»</text>
+<text x="1428.8" y="324.5" class="nm">subvertical_id : integer [0..1]</text>
+<rect x="1816" y="16" width="280" height="120" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="1816" y="16" width="280" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="1956.0" y="37" text-anchor="middle" class="hd">verticals</text>
+<text x="1824" y="64.5" class="st2">«PK»</text>
+<text x="1860.0" y="64.5" class="nm">vertical_id : integer</text>
+<text x="1860.0" y="84.5" class="nm">name : varchar(100)</text>
+<text x="1824" y="104.5" class="st2">«FK»</text>
+<text x="1860.0" y="104.5" class="nm">created_by : integer [0..1]</text>
+<text x="1860.0" y="124.5" class="nm">created_at : timestamptz</text>
+<rect x="886" y="566" width="320" height="320" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="886" y="566" width="320" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="1046.0" y="587" text-anchor="middle" class="hd">projects</text>
+<text x="894" y="614.5" class="st2">«PK»</text>
+<text x="930.0" y="614.5" class="nm">project_id : integer</text>
+<text x="894" y="634.5" class="st2">«FK»</text>
+<text x="930.0" y="634.5" class="nm">user_id : integer</text>
+<text x="894" y="654.5" class="st2">«FK»</text>
+<text x="930.0" y="654.5" class="nm">organisation_id : integer [0..1]</text>
+<text x="930.0" y="674.5" class="nm">name : varchar(255)</text>
+<text x="930.0" y="694.5" class="nm">description : text [0..1]</text>
+<text x="930.0" y="714.5" class="nm">tags : text [0..1]</text>
+<text x="930.0" y="734.5" class="nm">status : varchar(20)</text>
+<text x="930.0" y="754.5" class="nm">created_at : timestamptz [0..1]</text>
+<text x="930.0" y="774.5" class="nm">updated_at : timestamptz [0..1]</text>
+<text x="930.0" y="794.5" class="nm">archived_at : timestamptz [0..1]</text>
+<text x="894" y="814.5" class="st2">«FK»</text>
+<text x="930.0" y="814.5" class="nm">dataset_id : integer [0..1]</text>
+<line x1="886" y1="826" x2="1206" y2="826" stroke="#111111" stroke-width="1"/>
+<text x="896" y="842" class="nt">{status in (draft, processing, error,</text>
+<text x="896" y="857" class="nt">  completed)}</text>
+<text x="896" y="872" class="nt">{unique (organisation_id, dataset_id)}</text>
+<rect x="1746" y="566" width="350" height="480" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="1746" y="566" width="350" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="1921.0" y="587" text-anchor="middle" class="hd">datasets</text>
+<text x="1754" y="614.5" class="st2">«PK»</text>
+<text x="1790.0" y="614.5" class="nm">dataset_id : integer</text>
+<text x="1754" y="634.5" class="st2">«FK»</text>
+<text x="1790.0" y="634.5" class="nm">user_id : integer</text>
+<text x="1790.0" y="654.5" class="nm">name : varchar(255)</text>
+<text x="1790.0" y="674.5" class="nm">file_name : varchar(255)</text>
+<text x="1790.0" y="694.5" class="nm">file_path : text</text>
+<text x="1790.0" y="714.5" class="nm">file_size_bytes : bigint [0..1]</text>
+<text x="1790.0" y="734.5" class="nm">file_hash : varchar(64) [0..1]</text>
+<text x="1790.0" y="754.5" class="nm">file_format : varchar(20) [0..1]</text>
+<text x="1790.0" y="774.5" class="nm">storage_backend : varchar(20) [0..1]</text>
+<text x="1790.0" y="794.5" class="nm">storage_key : text [0..1]</text>
+<text x="1790.0" y="814.5" class="nm">n_rows : integer [0..1]</text>
+<text x="1790.0" y="834.5" class="nm">n_columns : integer [0..1]</text>
+<text x="1790.0" y="854.5" class="nm">date_range_start : date [0..1]</text>
+<text x="1790.0" y="874.5" class="nm">date_range_end : date [0..1]</text>
+<text x="1790.0" y="894.5" class="nm">status : varchar(20) [0..1]</text>
+<text x="1790.0" y="914.5" class="nm">error_message : text [0..1]</text>
+<text x="1790.0" y="934.5" class="nm">created_at : timestamptz [0..1]</text>
+<text x="1790.0" y="954.5" class="nm">updated_at : timestamptz [0..1]</text>
+<text x="1754" y="974.5" class="st2">«FK»</text>
+<text x="1790.0" y="974.5" class="nm">parent_dataset_id : integer [0..1]</text>
+<text x="1790.0" y="994.5" class="nm">version : smallint</text>
+<line x1="1746" y1="1006" x2="2096" y2="1006" stroke="#111111" stroke-width="1"/>
+<text x="1756" y="1022" class="nt">{version ≥ 1}</text>
+<text x="1756" y="1037" class="nt">{parent_dataset_id IS NULL ⇔ version = 1}</text>
+<rect x="436" y="816" width="330" height="240" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="436" y="816" width="330" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="601.0" y="837" text-anchor="middle" class="hd">column_mappings</text>
+<text x="444" y="864.5" class="st2">«PK»</text>
+<text x="480.0" y="864.5" class="nm">mapping_id : integer</text>
+<text x="444" y="884.5" class="st2">«FK»</text>
+<text x="480.0" y="884.5" class="nm">project_id : integer</text>
+<text x="444" y="904.5" class="st2">«FK»</text>
+<text x="480.0" y="904.5" class="nm">column_id : integer</text>
+<text x="480.0" y="924.5" class="nm">role : varchar(20)</text>
+<text x="480.0" y="944.5" class="nm">channel_name : varchar(100) [0..1]</text>
+<text x="480.0" y="964.5" class="nm">created_at : timestamptz</text>
+<text x="480.0" y="984.5" class="nm">updated_at : timestamptz</text>
+<line x1="436" y1="996" x2="766" y2="996" stroke="#111111" stroke-width="1"/>
+<text x="446" y="1012" class="nt">{role in (date, gross_price, discount,</text>
+<text x="446" y="1027" class="nt">  channel, currency)}</text>
+<text x="446" y="1042" class="nt">{unique (project_id, column_id)}</text>
+<rect x="1326" y="566" width="300" height="400" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="1326" y="566" width="300" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="1476.0" y="587" text-anchor="middle" class="hd">data_fixes</text>
+<text x="1334" y="614.5" class="st2">«PK»</text>
+<text x="1370.0" y="614.5" class="nm">fix_id : integer</text>
+<text x="1334" y="634.5" class="st2">«FK»</text>
+<text x="1370.0" y="634.5" class="nm">project_id : integer</text>
+<text x="1334" y="654.5" class="st2">«FK»</text>
+<text x="1370.0" y="654.5" class="nm">from_dataset_id : integer</text>
+<text x="1334" y="674.5" class="st2">«FK»</text>
+<text x="1370.0" y="674.5" class="nm">to_dataset_id : integer</text>
+<text x="1370.0" y="694.5" class="nm">action : varchar(30)</text>
+<text x="1370.0" y="714.5" class="nm">row_selector : jsonb [0..1]</text>
+<text x="1370.0" y="734.5" class="nm">n_rows : integer [0..1]</text>
+<text x="1334" y="754.5" class="st2">«FK»</text>
+<text x="1370.0" y="754.5" class="nm">user_id : integer [0..1]</text>
+<text x="1370.0" y="774.5" class="nm">created_at : timestamptz</text>
+<text x="1370.0" y="794.5" class="nm">columns : text[] [0..1]</text>
+<text x="1370.0" y="814.5" class="nm">value : jsonb [0..1]</text>
+<text x="1370.0" y="834.5" class="nm">undone_at : timestamptz [0..1]</text>
+<text x="1334" y="854.5" class="st2">«FK»</text>
+<text x="1370.0" y="854.5" class="nm">undone_by : integer [0..1]</text>
+<line x1="1326" y1="866" x2="1626" y2="866" stroke="#111111" stroke-width="1"/>
+<text x="1336" y="882" class="nt">{action in (fill_zero, fill_mean,</text>
+<text x="1336" y="897" class="nt">  fill_median, interpolate, keep,</text>
+<text x="1336" y="912" class="nt">  delete_rows, merge_duplicates,</text>
+<text x="1336" y="927" class="nt">  keep_first, set_value, clip,</text>
+<text x="1336" y="942" class="nt">  edit_cells)}</text>
+<text x="1336" y="957" class="nt">{from_dataset_id ≠ to_dataset_id}</text>
+<rect x="436" y="566" width="270" height="220" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="436" y="566" width="270" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="571.0" y="587" text-anchor="middle" class="hd">channel_groups</text>
+<text x="444" y="614.5" class="st2">«PK»</text>
+<text x="480.0" y="614.5" class="nm">group_id : integer</text>
+<text x="444" y="634.5" class="st2">«FK»</text>
+<text x="480.0" y="634.5" class="nm">project_id : integer</text>
+<text x="480.0" y="654.5" class="nm">name : varchar(100)</text>
+<text x="480.0" y="674.5" class="nm">column_name : varchar(100)</text>
+<text x="480.0" y="694.5" class="nm">status : varchar(20)</text>
+<text x="480.0" y="714.5" class="nm">created_at : timestamptz</text>
+<text x="480.0" y="734.5" class="nm">updated_at : timestamptz</text>
+<line x1="436" y1="746" x2="706" y2="746" stroke="#111111" stroke-width="1"/>
+<text x="446" y="762" class="nt">{status in (draft, applied)}</text>
+<text x="446" y="777" class="nt">{unique (project_id, column_name)}</text>
+<rect x="16" y="566" width="280" height="280" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="16" y="566" width="280" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="156.0" y="587" text-anchor="middle" class="hd">calendar_events</text>
+<text x="24" y="614.5" class="st2">«PK»</text>
+<text x="60.0" y="614.5" class="nm">calendar_event_id : integer</text>
+<text x="24" y="634.5" class="st2">«FK»</text>
+<text x="60.0" y="634.5" class="nm">project_id : integer</text>
+<text x="60.0" y="654.5" class="nm">name : varchar(255)</text>
+<text x="60.0" y="674.5" class="nm">rule : jsonb</text>
+<text x="60.0" y="694.5" class="nm">enabled : boolean</text>
+<text x="60.0" y="714.5" class="nm">is_default : boolean</text>
+<text x="60.0" y="734.5" class="nm">default_rule : jsonb [0..1]</text>
+<text x="60.0" y="754.5" class="nm">created_at : timestamptz</text>
+<text x="60.0" y="774.5" class="nm">updated_at : timestamptz</text>
+<line x1="16" y1="786" x2="296" y2="786" stroke="#111111" stroke-width="1"/>
+<text x="26" y="802" class="nt">{rule.type in (fixed, nth_weekday,</text>
+<text x="26" y="817" class="nt">  lunar)}</text>
+<text x="26" y="832" class="nt">{unique (project_id, name)}</text>
+<rect x="2216" y="566" width="320" height="470" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="2216" y="566" width="320" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="2376.0" y="587" text-anchor="middle" class="hd">revenue_anomalies</text>
+<text x="2224" y="614.5" class="st2">«PK»</text>
+<text x="2260.0" y="614.5" class="nm">anomaly_id : integer</text>
+<text x="2224" y="634.5" class="st2">«FK»</text>
+<text x="2260.0" y="634.5" class="nm">dataset_id : integer</text>
+<text x="2260.0" y="654.5" class="nm">kind : varchar(20)</text>
+<text x="2260.0" y="674.5" class="nm">day : date</text>
+<text x="2260.0" y="694.5" class="nm">ratio : numeric [0..1]</text>
+<text x="2260.0" y="714.5" class="nm">robust_z : numeric [0..1]</text>
+<text x="2260.0" y="734.5" class="nm">spend_ratio : numeric [0..1]</text>
+<text x="2260.0" y="754.5" class="nm">yoy_pct : numeric [0..1]</text>
+<text x="2260.0" y="774.5" class="nm">decision : varchar(20)</text>
+<text x="2260.0" y="794.5" class="nm">event_type : varchar(100) [0..1]</text>
+<text x="2260.0" y="814.5" class="nm">event_name : varchar(255) [0..1]</text>
+<text x="2260.0" y="834.5" class="nm">start_date : date [0..1]</text>
+<text x="2260.0" y="854.5" class="nm">reason : text [0..1]</text>
+<text x="2260.0" y="874.5" class="nm">note : text [0..1]</text>
+<text x="2224" y="894.5" class="st2">«FK»</text>
+<text x="2260.0" y="894.5" class="nm">decided_by : integer [0..1]</text>
+<text x="2260.0" y="914.5" class="nm">decided_at : timestamptz [0..1]</text>
+<text x="2260.0" y="934.5" class="nm">created_at : timestamptz</text>
+<text x="2224" y="954.5" class="st2">«FK»</text>
+<text x="2260.0" y="954.5" class="nm">project_id : integer</text>
+<line x1="2216" y1="966" x2="2536" y2="966" stroke="#111111" stroke-width="1"/>
+<text x="2226" y="982" class="nt">{kind in (spike, regime)}</text>
+<text x="2226" y="997" class="nt">{decision in (pending, event, ignore, keep,</text>
+<text x="2226" y="1012" class="nt">  regime_shift)}</text>
+<text x="2226" y="1027" class="nt">{unique (project_id, kind, day)}</text>
+<rect x="16" y="876" width="300" height="210" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="16" y="876" width="300" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="166.0" y="897" text-anchor="middle" class="hd">channel_transforms</text>
+<text x="24" y="924.5" class="st2">«PK,FK»</text>
+<text x="81.6" y="924.5" class="nm">project_id : integer</text>
+<text x="24" y="944.5" class="st2">«PK»</text>
+<text x="81.6" y="944.5" class="nm">channel_name : varchar(100)</text>
+<text x="81.6" y="964.5" class="nm">adstock : varchar(20)</text>
+<text x="81.6" y="984.5" class="nm">max_lag : smallint</text>
+<text x="81.6" y="1004.5" class="nm">saturation : varchar(20)</text>
+<text x="81.6" y="1024.5" class="nm">roi_prior : jsonb</text>
+<text x="81.6" y="1044.5" class="nm">updated_at : timestamptz</text>
+<line x1="16" y1="1056" x2="316" y2="1056" stroke="#111111" stroke-width="1"/>
+<text x="26" y="1072" class="nt">{max_lag &gt; 0}</text>
+<rect x="1966" y="1166" width="330" height="540" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="1966" y="1166" width="330" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="2131.0" y="1187" text-anchor="middle" class="hd">pipeline_runs</text>
+<text x="1974" y="1214.5" class="st2">«PK»</text>
+<text x="2010.0" y="1214.5" class="nm">run_id : integer</text>
+<text x="1974" y="1234.5" class="st2">«FK»</text>
+<text x="2010.0" y="1234.5" class="nm">user_id : integer</text>
+<text x="2010.0" y="1254.5" class="nm">run_type : varchar(50) [0..1]</text>
+<text x="2010.0" y="1274.5" class="nm">entity_type : varchar(50) [0..1]</text>
+<text x="2010.0" y="1294.5" class="nm">entity_id : integer [0..1]</text>
+<text x="2010.0" y="1314.5" class="nm">status : varchar(20)</text>
+<text x="2010.0" y="1334.5" class="nm">error_message : text [0..1]</text>
+<text x="2010.0" y="1354.5" class="nm">config_json : jsonb [0..1]</text>
+<text x="2010.0" y="1374.5" class="nm">started_at : timestamptz [0..1]</text>
+<text x="2010.0" y="1394.5" class="nm">completed_at : timestamptz [0..1]</text>
+<text x="2010.0" y="1414.5" class="nm">duration_seconds : numeric [0..1]</text>
+<text x="1974" y="1434.5" class="st2">«FK»</text>
+<text x="2010.0" y="1434.5" class="nm">project_id : integer [0..1]</text>
+<text x="2010.0" y="1454.5" class="nm">queued_at : timestamptz</text>
+<text x="2010.0" y="1474.5" class="nm">worker_id : varchar(100) [0..1]</text>
+<text x="2010.0" y="1494.5" class="nm">heartbeat_at : timestamptz [0..1]</text>
+<text x="2010.0" y="1514.5" class="nm">cancel_requested : boolean</text>
+<text x="2010.0" y="1534.5" class="nm">stage : varchar(50) [0..1]</text>
+<text x="2010.0" y="1554.5" class="nm">progress : jsonb</text>
+<text x="2010.0" y="1574.5" class="nm">attempt : smallint</text>
+<text x="2010.0" y="1594.5" class="nm">random_seed : integer [0..1]</text>
+<text x="2010.0" y="1614.5" class="nm">library_versions : jsonb [0..1]</text>
+<text x="2010.0" y="1634.5" class="nm">error_detail : jsonb [0..1]</text>
+<text x="2010.0" y="1654.5" class="nm">config_hash : varchar(64) [0..1]</text>
+<line x1="1966" y1="1666" x2="2296" y2="1666" stroke="#111111" stroke-width="1"/>
+<text x="1976" y="1682" class="nt">{status in (queued, running, cancelling,</text>
+<text x="1976" y="1697" class="nt">  cancelled, failed, succeeded)}</text>
+<rect x="1406" y="1166" width="440" height="500" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="1406" y="1166" width="440" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="1626.0" y="1187" text-anchor="middle" class="hd">models</text>
+<text x="1414" y="1214.5" class="st2">«PK»</text>
+<text x="1450.0" y="1214.5" class="nm">model_id : integer</text>
+<text x="1414" y="1234.5" class="st2">«FK»</text>
+<text x="1450.0" y="1234.5" class="nm">user_id : integer</text>
+<text x="1414" y="1254.5" class="st2">«FK»</text>
+<text x="1450.0" y="1254.5" class="nm">organisation_id : integer</text>
+<text x="1414" y="1274.5" class="st2">«FK»</text>
+<text x="1450.0" y="1274.5" class="nm">project_id : integer [0..1]</text>
+<text x="1414" y="1294.5" class="st2">«FK»</text>
+<text x="1450.0" y="1294.5" class="nm">dataset_id : integer</text>
+<text x="1450.0" y="1314.5" class="nm">name : varchar(255)</text>
+<text x="1450.0" y="1334.5" class="nm">config_json : jsonb</text>
+<text x="1450.0" y="1354.5" class="nm">status : varchar(20)</text>
+<text x="1450.0" y="1374.5" class="nm">progress_pct : numeric [0..1]</text>
+<text x="1450.0" y="1394.5" class="nm">error_message : text [0..1]</text>
+<text x="1450.0" y="1414.5" class="nm">n_observations : integer [0..1]</text>
+<text x="1450.0" y="1434.5" class="nm">n_parameters : integer [0..1]</text>
+<text x="1450.0" y="1454.5" class="nm">training_duration_seconds : numeric [0..1]</text>
+<text x="1450.0" y="1474.5" class="nm">started_at : timestamptz [0..1]</text>
+<text x="1450.0" y="1494.5" class="nm">completed_at : timestamptz [0..1]</text>
+<text x="1450.0" y="1514.5" class="nm">created_at : timestamptz [0..1]</text>
+<text x="1450.0" y="1534.5" class="nm">updated_at : timestamptz [0..1]</text>
+<text x="1414" y="1554.5" class="st2">«FK»</text>
+<text x="1450.0" y="1554.5" class="nm">run_id : integer [0..1]</text>
+<text x="1450.0" y="1574.5" class="nm">convergence_ok : boolean [0..1]</text>
+<text x="1450.0" y="1594.5" class="nm">unreliable_acknowledged_at : timestamptz [0..1]</text>
+<text x="1414" y="1614.5" class="st2">«FK»</text>
+<text x="1450.0" y="1614.5" class="nm">unreliable_acknowledged_by : integer [0..1]</text>
+<line x1="1406" y1="1626" x2="1846" y2="1626" stroke="#111111" stroke-width="1"/>
+<text x="1416" y="1642" class="nt">{status in (pending, training, ready, not_converged,</text>
+<text x="1416" y="1657" class="nt">  cancelled, failed)}</text>
+<rect x="886" y="1166" width="400" height="510" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="886" y="1166" width="400" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="1086.0" y="1187" text-anchor="middle" class="hd">model_roi</text>
+<text x="894" y="1214.5" class="st2">«PK»</text>
+<text x="930.0" y="1214.5" class="nm">id : integer</text>
+<text x="894" y="1234.5" class="st2">«FK»</text>
+<text x="930.0" y="1234.5" class="nm">model_id : integer</text>
+<text x="930.0" y="1254.5" class="nm">channel_name : varchar(100) [0..1]</text>
+<text x="930.0" y="1274.5" class="nm">level : varchar(50) [0..1]</text>
+<text x="930.0" y="1294.5" class="nm">roi_mean : numeric [0..1]</text>
+<text x="930.0" y="1314.5" class="nm">roi_std : numeric [0..1]</text>
+<text x="930.0" y="1334.5" class="nm">roi_ci_lower : numeric [0..1]</text>
+<text x="930.0" y="1354.5" class="nm">roi_ci_upper : numeric [0..1]</text>
+<text x="930.0" y="1374.5" class="nm">incremental_revenue : numeric [0..1]</text>
+<text x="930.0" y="1394.5" class="nm">spend : numeric [0..1]</text>
+<text x="930.0" y="1414.5" class="nm">period_start : date [0..1]</text>
+<text x="930.0" y="1434.5" class="nm">period_end : date [0..1]</text>
+<text x="930.0" y="1454.5" class="nm">computed_at : timestamptz [0..1]</text>
+<text x="930.0" y="1474.5" class="nm">hdi_prob : numeric [0..1]</text>
+<text x="930.0" y="1494.5" class="nm">mroi_mean : numeric [0..1]</text>
+<text x="930.0" y="1514.5" class="nm">mroi_ci_lower : numeric [0..1]</text>
+<text x="930.0" y="1534.5" class="nm">mroi_ci_upper : numeric [0..1]</text>
+<text x="930.0" y="1554.5" class="nm">prob_roi_gt_1 : numeric [0..1]</text>
+<text x="930.0" y="1574.5" class="nm">evidence_status : varchar(20) [0..1]</text>
+<text x="930.0" y="1594.5" class="nm">contribution_pct_mean : numeric [0..1]</text>
+<text x="930.0" y="1614.5" class="nm">contribution_pct_ci_lower : numeric [0..1]</text>
+<text x="930.0" y="1634.5" class="nm">contribution_pct_ci_upper : numeric [0..1]</text>
+<line x1="886" y1="1646" x2="1286" y2="1646" stroke="#111111" stroke-width="1"/>
+<text x="896" y="1662" class="nt">{evidence_status in (supported, weak, placebo_fail)}</text>
+<rect x="416" y="1386" width="350" height="260" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="416" y="1386" width="350" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="591.0" y="1407" text-anchor="middle" class="hd">model_coefficients</text>
+<text x="424" y="1434.5" class="st2">«PK»</text>
+<text x="460.0" y="1434.5" class="nm">id : integer</text>
+<text x="424" y="1454.5" class="st2">«FK»</text>
+<text x="460.0" y="1454.5" class="nm">model_id : integer</text>
+<text x="460.0" y="1474.5" class="nm">channel_name : varchar(100) [0..1]</text>
+<text x="460.0" y="1494.5" class="nm">parameter_name : varchar(100) [0..1]</text>
+<text x="460.0" y="1514.5" class="nm">level : varchar(50) [0..1]</text>
+<text x="460.0" y="1534.5" class="nm">mean : numeric [0..1]</text>
+<text x="460.0" y="1554.5" class="nm">std : numeric [0..1]</text>
+<text x="460.0" y="1574.5" class="nm">median : numeric [0..1]</text>
+<text x="460.0" y="1594.5" class="nm">ci_lower : numeric [0..1]</text>
+<text x="460.0" y="1614.5" class="nm">ci_upper : numeric [0..1]</text>
+<text x="460.0" y="1634.5" class="nm">computed_at : timestamptz [0..1]</text>
+<rect x="416" y="1166" width="320" height="190" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="416" y="1166" width="320" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="576.0" y="1187" text-anchor="middle" class="hd">model_metrics</text>
+<text x="424" y="1214.5" class="st2">«PK»</text>
+<text x="460.0" y="1214.5" class="nm">id : integer</text>
+<text x="424" y="1234.5" class="st2">«FK»</text>
+<text x="460.0" y="1234.5" class="nm">model_id : integer</text>
+<text x="460.0" y="1254.5" class="nm">metric_name : varchar(50)</text>
+<text x="460.0" y="1274.5" class="nm">metric_value : numeric [0..1]</text>
+<text x="460.0" y="1294.5" class="nm">computed_at : timestamptz [0..1]</text>
+<text x="460.0" y="1314.5" class="nm">fold : smallint</text>
+<line x1="416" y1="1326" x2="736" y2="1326" stroke="#111111" stroke-width="1"/>
+<text x="426" y="1342" class="nt">{unique (model_id, metric_name, fold)}</text>
+<rect x="16" y="16" width="330" height="470" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="16" y="16" width="330" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="181.0" y="37" text-anchor="middle" class="hd">priors</text>
+<text x="24" y="64.5" class="st2">«PK»</text>
+<text x="88.8" y="64.5" class="nm">prior_id : integer</text>
+<text x="24" y="84.5" class="st2">«unique»</text>
+<text x="88.8" y="84.5" class="nm">code : varchar(150)</text>
+<text x="88.8" y="104.5" class="nm">name : varchar(200)</text>
+<text x="24" y="124.5" class="st2">«FK»</text>
+<text x="88.8" y="124.5" class="nm">category_id : integer</text>
+<text x="88.8" y="144.5" class="nm">target : varchar(100)</text>
+<text x="88.8" y="164.5" class="nm">distribution : varchar(30)</text>
+<text x="88.8" y="184.5" class="nm">params : jsonb</text>
+<text x="88.8" y="204.5" class="nm">scope : varchar(20)</text>
+<text x="88.8" y="224.5" class="nm">industry : varchar(120) [0..1]</text>
+<text x="88.8" y="244.5" class="nm">channel : varchar(120) [0..1]</text>
+<text x="88.8" y="264.5" class="nm">source : varchar(20)</text>
+<text x="88.8" y="284.5" class="nm">status : varchar(20)</text>
+<text x="88.8" y="304.5" class="nm">description : text [0..1]</text>
+<text x="88.8" y="324.5" class="nm">meta : jsonb</text>
+<text x="88.8" y="344.5" class="nm">created_by : integer [0..1]</text>
+<text x="88.8" y="364.5" class="nm">updated_by : integer [0..1]</text>
+<text x="88.8" y="384.5" class="nm">created_at : timestamptz</text>
+<text x="88.8" y="404.5" class="nm">updated_at : timestamptz</text>
+<line x1="16" y1="416" x2="346" y2="416" stroke="#111111" stroke-width="1"/>
+<text x="26" y="432" class="nt">{scope in (global, industry, channel,</text>
+<text x="26" y="447" class="nt">  industry_channel)}</text>
+<text x="26" y="462" class="nt">{source in (default, learned, manual)}</text>
+<text x="26" y="477" class="nt">{status in (draft, active, archived)}</text>
+<rect x="466" y="16" width="290" height="160" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="466" y="16" width="290" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="611.0" y="37" text-anchor="middle" class="hd">prior_categories</text>
+<text x="474" y="64.5" class="st2">«PK»</text>
+<text x="538.8" y="64.5" class="nm">category_id : integer</text>
+<text x="474" y="84.5" class="st2">«unique»</text>
+<text x="538.8" y="84.5" class="nm">code : varchar(50)</text>
+<text x="538.8" y="104.5" class="nm">name : varchar(120)</text>
+<text x="538.8" y="124.5" class="nm">description : text [0..1]</text>
+<text x="538.8" y="144.5" class="nm">created_at : timestamptz</text>
+<text x="538.8" y="164.5" class="nm">updated_at : timestamptz</text>
+<rect x="466" y="206" width="270" height="260" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="466" y="206" width="270" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="601.0" y="227" text-anchor="middle" class="hd">admin_audit_log</text>
+<text x="474" y="254.5" class="st2">«PK»</text>
+<text x="510.0" y="254.5" class="nm">audit_id : bigint</text>
+<text x="474" y="274.5" class="st2">«FK»</text>
+<text x="510.0" y="274.5" class="nm">user_id : integer [0..1]</text>
+<text x="510.0" y="294.5" class="nm">action : varchar(30)</text>
+<text x="510.0" y="314.5" class="nm">entity : varchar(50)</text>
+<text x="510.0" y="334.5" class="nm">entity_id : integer [0..1]</text>
+<text x="510.0" y="354.5" class="nm">before : jsonb [0..1]</text>
+<text x="510.0" y="374.5" class="nm">after : jsonb [0..1]</text>
+<text x="510.0" y="394.5" class="nm">created_at : timestamptz</text>
+<line x1="466" y1="406" x2="736" y2="406" stroke="#111111" stroke-width="1"/>
+<text x="476" y="422" class="nt">{action in (create, update, delete,</text>
+<text x="476" y="437" class="nt">  import, grant_admin, revoke_admin,</text>
+<text x="476" y="452" class="nt">  lock, unlock)}</text>
+<rect x="16" y="1166" width="280" height="160" fill="#fff" stroke="#111111" stroke-width="1.3"/>
+<rect x="16" y="1166" width="280" height="30" fill="#efefef" stroke="#111111" stroke-width="1.3"/>
+<text x="156.0" y="1187" text-anchor="middle" class="hd">budget_scenarios</text>
+<text x="24" y="1214.5" class="st2">«PK»</text>
+<text x="60.0" y="1214.5" class="nm">scenario_id : integer</text>
+<text x="24" y="1234.5" class="st2">«FK»</text>
+<text x="60.0" y="1234.5" class="nm">project_id : integer</text>
+<text x="60.0" y="1254.5" class="nm">name : varchar</text>
+<text x="60.0" y="1274.5" class="nm">payload : jsonb</text>
+<text x="24" y="1294.5" class="st2">«FK»</text>
+<text x="60.0" y="1294.5" class="nm">created_by : integer [0..1]</text>
+<text x="60.0" y="1314.5" class="nm">created_at : timestamptz</text>
+<path d="M1356,80 L1270,80 L1270,60 L1236,60" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1356,80 L1270,80 L1270,60 L1236,60" fill="none" stroke="#111111" stroke-width="1.4"><title>organisations.owner_user_id → users.user_id</title></path>
+<text x="1349" y="76" text-anchor="end" class="ml">*</text>
+<path d="M886,630 L840,630 L840,480 L900,480 L900,286" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M886,630 L840,630 L840,480 L900,480 L900,286" fill="none" stroke="#111111" stroke-width="1.4"><title>projects.user_id → users.user_id</title></path>
+<text x="879" y="626" text-anchor="end" class="ml">*</text>
+<path d="M736,270 L780,270 L780,60 L876,60" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M736,270 L780,270 L780,60 L876,60" fill="none" stroke="#111111" stroke-width="1.4"><title>admin_audit_log.user_id → users.user_id</title></path>
+<text x="743" y="266" text-anchor="start" class="ml">*</text>
+<path d="M1816,100 L1720,100 L1720,360 L1310,360 L1310,100 L1236,100" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1816,100 L1720,100 L1720,360 L1310,360 L1310,100 L1236,100" fill="none" stroke="#111111" stroke-width="1.4"><title>verticals.created_by → users.user_id</title></path>
+<text x="1809" y="96" text-anchor="end" class="ml">*</text>
+<path d="M1326,750 L1270,750 L1270,180 L1236,180" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1326,750 L1270,750 L1270,180 L1236,180" fill="none" stroke="#111111" stroke-width="1.4"><title>data_fixes.user_id → users.user_id</title></path>
+<text x="1319" y="746" text-anchor="end" class="ml">*</text>
+<path d="M1326,850 L1250,850 L1250,410 L1050,410 L1050,286" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1326,850 L1250,850 L1250,410 L1050,410 L1050,286" fill="none" stroke="#111111" stroke-width="1.4"><title>data_fixes.undone_by → users.user_id</title></path>
+<text x="1319" y="846" text-anchor="end" class="ml">*</text>
+<path d="M1746,630 L1650,630 L1650,440 L1310,440 L1310,370 L1290,370 L1290,140 L1236,140" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1746,630 L1650,630 L1650,440 L1310,440 L1310,370 L1290,370 L1290,140 L1236,140" fill="none" stroke="#111111" stroke-width="1.4"><title>datasets.user_id → users.user_id</title></path>
+<text x="1739" y="626" text-anchor="end" class="ml">*</text>
+<path d="M1406,1230 L1310,1230 L1310,1030 L1230,1030 L1230,430 L1100,430 L1100,286" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1406,1230 L1310,1230 L1310,1030 L1230,1030 L1230,430 L1100,430 L1100,286" fill="none" stroke="#111111" stroke-width="1.4"><title>models.user_id → users.user_id</title></path>
+<text x="1399" y="1226" text-anchor="end" class="ml">*</text>
+<path d="M1406,1610 L1310,1610 L1310,1700 L850,1700 L850,1250 L810,1250 L810,100 L876,100" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1406,1610 L1310,1610 L1310,1700 L850,1700 L850,1250 L810,1250 L810,100 L876,100" fill="none" stroke="#111111" stroke-width="1.4"><title>models.unreliable_acknowledged_by → users.user_id</title></path>
+<text x="1399" y="1606" text-anchor="end" class="ml">*</text>
+<path d="M2216,890 L2160,890 L2160,390 L1280,390 L1280,220 L1236,220" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M2216,890 L2160,890 L2160,390 L1280,390 L1280,220 L1236,220" fill="none" stroke="#111111" stroke-width="1.4"><title>revenue_anomalies.decided_by → users.user_id</title></path>
+<text x="2209" y="886" text-anchor="end" class="ml">*</text>
+<path d="M296,1290 L380,1290 L380,490 L790,490 L790,280 L830,280 L830,140 L876,140" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M296,1290 L380,1290 L380,490 L790,490 L790,280 L830,280 L830,140 L876,140" fill="none" stroke="#111111" stroke-width="1.4"><title>budget_scenarios.created_by → users.user_id</title></path>
+<text x="303" y="1286" text-anchor="start" class="ml">*</text>
+<path d="M2296,1230 L2350,1230 L2350,1060 L2180,1060 L2180,460 L1000,460 L1000,286" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M2296,1230 L2350,1230 L2350,1060 L2180,1060 L2180,460 L1000,460 L1000,286" fill="none" stroke="#111111" stroke-width="1.4"><title>pipeline_runs.user_id → users.user_id</title></path>
+<text x="2303" y="1226" text-anchor="start" class="ml">*</text>
+<path d="M1326,630 L1240,630 L1240,610 L1206,610" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1326,630 L1240,630 L1240,610 L1206,610" fill="none" stroke="#111111" stroke-width="1.4"><title>data_fixes.project_id → projects.project_id</title></path>
+<text x="1319" y="626" text-anchor="end" class="ml">*</text>
+<path d="M706,630 L790,630 L790,610 L886,610" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M706,630 L790,630 L790,610 L886,610" fill="none" stroke="#111111" stroke-width="1.4"><title>channel_groups.project_id → projects.project_id</title></path>
+<text x="713" y="626" text-anchor="start" class="ml">*</text>
+<path d="M766,880 L850,880 L850,920 L940,920 L940,886" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M766,880 L850,880 L850,920 L940,920 L940,886" fill="none" stroke="#111111" stroke-width="1.4"><title>column_mappings.project_id → projects.project_id</title></path>
+<text x="773" y="876" text-anchor="start" class="ml">*</text>
+<path d="M296,630 L400,630 L400,530 L770,530 L770,650 L886,650" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M296,630 L400,630 L400,530 L770,530 L770,650 L886,650" fill="none" stroke="#111111" stroke-width="1.4"><title>calendar_events.project_id → projects.project_id</title></path>
+<text x="303" y="626" text-anchor="start" class="ml">*</text>
+<path d="M1406,1270 L1330,1270 L1330,1110 L1040,1110 L1040,886" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1406,1270 L1330,1270 L1330,1110 L1040,1110 L1040,886" fill="none" stroke="#111111" stroke-width="1.4"><title>models.project_id → projects.project_id</title></path>
+<text x="1399" y="1266" text-anchor="end" class="ml">*</text>
+<path d="M316,920 L400,920 L400,1080 L830,1080 L830,690 L886,690" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M316,920 L400,920 L400,1080 L830,1080 L830,690 L886,690" fill="none" stroke="#111111" stroke-width="1.4"><title>channel_transforms.project_id → projects.project_id</title></path>
+<text x="323" y="916" text-anchor="start" class="ml">*</text>
+<path d="M2216,950 L2160,950 L2160,1070 L1090,1070 L1090,886" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M2216,950 L2160,950 L2160,1070 L1090,1070 L1090,886" fill="none" stroke="#111111" stroke-width="1.4"><title>revenue_anomalies.project_id → projects.project_id</title></path>
+<text x="2209" y="946" text-anchor="end" class="ml">*</text>
+<path d="M296,1230 L360,1230 L360,1100 L990,1100 L990,886" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M296,1230 L360,1230 L360,1100 L990,1100 L990,886" fill="none" stroke="#111111" stroke-width="1.4"><title>budget_scenarios.project_id → projects.project_id</title></path>
+<text x="303" y="1226" text-anchor="start" class="ml">*</text>
+<path d="M1966,1430 L1870,1430 L1870,1090 L1140,1090 L1140,886" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1966,1430 L1870,1430 L1870,1090 L1140,1090 L1140,886" fill="none" stroke="#111111" stroke-width="1.4"><title>pipeline_runs.project_id → projects.project_id</title></path>
+<text x="1959" y="1426" text-anchor="end" class="ml">*</text>
+<path d="M2096,970 L2130,970 L2130,650 L2096,650" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M2096,970 L2130,970 L2130,650 L2096,650" fill="none" stroke="#111111" stroke-width="1.4"><title>datasets.parent_dataset_id → datasets.dataset_id</title></path>
+<text x="2103" y="966" text-anchor="start" class="ml">*</text>
+<path d="M1626,650 L1700,650 L1700,610 L1746,610" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1626,650 L1700,650 L1700,610 L1746,610" fill="none" stroke="#111111" stroke-width="1.4"><title>data_fixes.from_dataset_id → datasets.dataset_id</title></path>
+<text x="1633" y="646" text-anchor="start" class="ml">*</text>
+<path d="M1626,670 L1680,670 L1680,520 L1920,520 L1920,566" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1626,670 L1680,670 L1680,520 L1920,520 L1920,566" fill="none" stroke="#111111" stroke-width="1.4"><title>data_fixes.to_dataset_id → datasets.dataset_id</title></path>
+<text x="1633" y="666" text-anchor="start" class="ml">*</text>
+<path d="M2216,630 L2130,630 L2130,610 L2096,610" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M2216,630 L2130,630 L2130,610 L2096,610" fill="none" stroke="#111111" stroke-width="1.4"><title>revenue_anomalies.dataset_id → datasets.dataset_id</title></path>
+<text x="2209" y="626" text-anchor="end" class="ml">*</text>
+<path d="M1206,810 L1240,810 L1240,870 L1290,870 L1290,990 L1710,990 L1710,500 L1970,500 L1970,566" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1206,810 L1240,810 L1240,870 L1290,870 L1290,990 L1710,990 L1710,500 L1970,500 L1970,566" fill="none" stroke="#111111" stroke-width="1.4"><title>projects.dataset_id → datasets.dataset_id</title></path>
+<text x="1213" y="806" text-anchor="start" class="ml">*</text>
+<path d="M1846,1290 L1920,1290 L1920,1046" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1846,1290 L1920,1290 L1920,1046" fill="none" stroke="#111111" stroke-width="1.4"><title>models.dataset_id → datasets.dataset_id</title></path>
+<text x="1853" y="1286" text-anchor="start" class="ml">*</text>
+<path d="M886,1230 L840,1230 L840,1130 L1360,1130 L1360,1210 L1406,1210" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M886,1230 L840,1230 L840,1130 L1360,1130 L1360,1210 L1406,1210" fill="none" stroke="#111111" stroke-width="1.4"><title>model_roi.model_id → models.model_id</title></path>
+<text x="879" y="1226" text-anchor="end" class="ml">*</text>
+<path d="M736,1230 L790,1230 L790,1430 L830,1430 L830,1720 L1620,1720 L1620,1666" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M736,1230 L790,1230 L790,1430 L830,1430 L830,1720 L1620,1720 L1620,1666" fill="none" stroke="#111111" stroke-width="1.4"><title>model_metrics.model_id → models.model_id</title></path>
+<text x="743" y="1226" text-anchor="start" class="ml">*</text>
+<path d="M766,1450 L810,1450 L810,1740 L1670,1740 L1670,1666" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M766,1450 L810,1450 L810,1740 L1670,1740 L1670,1666" fill="none" stroke="#111111" stroke-width="1.4"><title>model_coefficients.model_id → models.model_id</title></path>
+<text x="773" y="1446" text-anchor="start" class="ml">*</text>
+<path d="M1206,650 L1290,650 L1290,410 L1520,410 L1520,336" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1206,650 L1290,650 L1290,410 L1520,410 L1520,336" fill="none" stroke="#111111" stroke-width="1.4"><title>projects.organisation_id → organisations.organisation_id</title></path>
+<text x="1213" y="646" text-anchor="start" class="ml">*</text>
+<path d="M1846,1250 L1900,1250 L1900,1090 L2560,1090 L2560,370 L1570,370 L1570,336" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1846,1250 L1900,1250 L1900,1090 L2560,1090 L2560,370 L1570,370 L1570,336" fill="none" stroke="#111111" stroke-width="1.4"><title>models.organisation_id → organisations.organisation_id</title></path>
+<text x="1853" y="1246" text-anchor="start" class="ml">*</text>
+<path d="M1846,1550 L1930,1550 L1930,1740 L2130,1740 L2130,1706" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1846,1550 L1930,1550 L1930,1740 L2130,1740 L2130,1706" fill="none" stroke="#111111" stroke-width="1.4"><title>models.run_id → pipeline_runs.run_id</title></path>
+<text x="1853" y="1546" text-anchor="start" class="ml">*</text>
+<path d="M346,120 L420,120 L420,60 L466,60" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M346,120 L420,120 L420,60 L466,60" fill="none" stroke="#111111" stroke-width="1.4"><title>priors.category_id → prior_categories.category_id</title></path>
+<text x="353" y="116" text-anchor="start" class="ml">*</text>
+<path d="M1696,300 L1950,300 L1950,136" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1696,300 L1950,300 L1950,136" fill="none" stroke="#111111" stroke-width="1.4"><title>organisations.vertical_id → verticals.vertical_id</title></path>
+<text x="1703" y="296" text-anchor="start" class="ml">*</text>
+<path d="M1246,65 L1236,60 L1246,55" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1249" y="54" text-anchor="start" class="ml">1</text>
+<path d="M895,296 L900,286 L905,296" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="907" y="306" class="ml">1</text>
+<path d="M866,55 L876,60 L866,65" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="863" y="54" text-anchor="end" class="ml">0..1</text>
+<path d="M1246,105 L1236,100 L1246,95" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1249" y="94" text-anchor="start" class="ml">0..1</text>
+<path d="M1246,185 L1236,180 L1246,175" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1249" y="174" text-anchor="start" class="ml">0..1</text>
+<path d="M1045,296 L1050,286 L1055,296" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1057" y="306" class="ml">0..1</text>
+<path d="M1246,145 L1236,140 L1246,135" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1249" y="134" text-anchor="start" class="ml">1</text>
+<path d="M1095,296 L1100,286 L1105,296" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1107" y="306" class="ml">1</text>
+<path d="M866,95 L876,100 L866,105" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="863" y="94" text-anchor="end" class="ml">0..1</text>
+<path d="M1246,225 L1236,220 L1246,215" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1249" y="214" text-anchor="start" class="ml">0..1</text>
+<path d="M866,135 L876,140 L866,145" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="863" y="134" text-anchor="end" class="ml">0..1</text>
+<path d="M995,296 L1000,286 L1005,296" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1007" y="306" class="ml">1</text>
+<path d="M1216,615 L1206,610 L1216,605" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1219" y="604" text-anchor="start" class="ml">1</text>
+<path d="M876,605 L886,610 L876,615" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="873" y="604" text-anchor="end" class="ml">1</text>
+<path d="M935,896 L940,886 L945,896" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="947" y="906" class="ml">1</text>
+<path d="M876,645 L886,650 L876,655" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="873" y="644" text-anchor="end" class="ml">1</text>
+<path d="M1035,896 L1040,886 L1045,896" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1047" y="906" class="ml">0..1</text>
+<path d="M876,685 L886,690 L876,695" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="873" y="684" text-anchor="end" class="ml">1</text>
+<path d="M1085,896 L1090,886 L1095,896" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1097" y="906" class="ml">1</text>
+<path d="M985,896 L990,886 L995,896" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="997" y="906" class="ml">1</text>
+<path d="M1135,896 L1140,886 L1145,896" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1147" y="906" class="ml">0..1</text>
+<path d="M2106,655 L2096,650 L2106,645" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="2109" y="644" text-anchor="start" class="ml">0..1</text>
+<path d="M1736,605 L1746,610 L1736,615" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1733" y="604" text-anchor="end" class="ml">1</text>
+<path d="M1925,556 L1920,566 L1915,556" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1927" y="550" class="ml">1</text>
+<path d="M2106,615 L2096,610 L2106,605" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="2109" y="604" text-anchor="start" class="ml">1</text>
+<path d="M1975,556 L1970,566 L1965,556" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1977" y="550" class="ml">0..1</text>
+<path d="M1915,1056 L1920,1046 L1925,1056" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1927" y="1066" class="ml">1</text>
+<path d="M1396,1205 L1406,1210 L1396,1215" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1393" y="1204" text-anchor="end" class="ml">1</text>
+<path d="M1615,1676 L1620,1666 L1625,1676" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1627" y="1686" class="ml">1</text>
+<path d="M1665,1676 L1670,1666 L1675,1676" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1677" y="1686" class="ml">1</text>
+<path d="M1515,346 L1520,336 L1525,346" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1527" y="356" class="ml">0..1</text>
+<path d="M1565,346 L1570,336 L1575,346" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1577" y="356" class="ml">1</text>
+<path d="M2125,1716 L2130,1706 L2135,1716" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="2137" y="1726" class="ml">0..1</text>
+<path d="M456,55 L466,60 L456,65" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="453" y="54" text-anchor="end" class="ml">1</text>
+<path d="M1945,146 L1950,136 L1955,146" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="1957" y="156" class="ml">0..1</text>
+</svg>

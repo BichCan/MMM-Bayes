@@ -1,0 +1,23 @@
+name: google_ads
+platform: google_ads
+description: Mapping template chuẩn cho dữ liệu xuất từ Google Ads
+mapping:
+  date:
+    - Day
+    - Date
+    - date
+  spend:
+    - Cost
+    - Spend
+    - cost
+  impressions:
+    - Impressions
+    - Impr.
+    - impressions
+  clicks:
+    - Clicks
+    - clicks
+  conversions:
+    - Conversions
+    - Conv.
+    - conversions

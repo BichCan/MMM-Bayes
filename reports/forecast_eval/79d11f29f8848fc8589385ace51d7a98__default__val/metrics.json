@@ -1,0 +1,179 @@
+{
+ "company": "79d11f29f8848fc8589385ace51d7a98",
+ "prior": "default",
+ "split": "val",
+ "seed": 2026,
+ "sampler": {
+  "chains": 4,
+  "warmup": 1000,
+  "draws": 1000,
+  "target_accept": 0.99
+ },
+ "git_commit": "20bf4a19b30711a4bd12c25863640f7676e54182",
+ "seconds": 572,
+ "fit_window": [
+  "2019-09-27",
+  "2023-09-05",
+  1440
+ ],
+ "horizon": [
+  "2023-09-06",
+  "2023-12-04",
+  90
+ ],
+ "d17": {
+  "passed": true,
+  "rhat": {
+   "value": 1.005,
+   "threshold": 1.01,
+   "passed": true
+  },
+  "ess": {
+   "value": 1222,
+   "threshold": 400,
+   "passed": true
+  },
+  "divergences": {
+   "value": 0,
+   "threshold": 0,
+   "passed": true
+  }
+ },
+ "worst_parameters": [
+  {
+   "name": "Mùa vụ năm · sin 1",
+   "rhat": 1.003,
+   "ess_bulk": 1222,
+   "ess_tail": 1479,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 2",
+   "rhat": 1.001,
+   "ess_bulk": 1316,
+   "ess_tail": 1833,
+   "passed": true
+  },
+  {
+   "name": "Hệ số chặn",
+   "rhat": 1.003,
+   "ess_bulk": 1330,
+   "ess_tail": 1807,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 12",
+   "rhat": 1.004,
+   "ess_bulk": 1331,
+   "ess_tail": 1877,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 6",
+   "rhat": 1.004,
+   "ess_bulk": 1342,
+   "ess_tail": 1883,
+   "passed": true
+  }
+ ],
+ "skipped": [
+  "Kênh meta_other_spend (chi dưới 0.1% tổng chi, bị loại khỏi mô hình)"
+ ],
+ "priors": {
+  "google_search_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "google_shopping_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "google_pmax_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_facebook_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_instagram_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_other_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  }
+ },
+ "roi": {
+  "google_search_spend": {
+   "median": 2.048547415693159,
+   "q03": 1.282807159458266,
+   "q97": 3.1914454101670526
+  },
+  "google_shopping_spend": {
+   "median": 10.219153190056293,
+   "q03": 6.643007230083399,
+   "q97": 15.359546308767587
+  },
+  "google_pmax_spend": {
+   "median": 2.016045902005352,
+   "q03": 1.2959865595460918,
+   "q97": 3.175158695263962
+  },
+  "meta_facebook_spend": {
+   "median": 2.4325826413893763,
+   "q03": 1.4876238982196008,
+   "q97": 3.8917895149785853
+  },
+  "meta_instagram_spend": {
+   "median": 2.0796724245759473,
+   "q03": 1.246900418408673,
+   "q97": 3.4272544786876917
+  }
+ },
+ "metrics": {
+  "n_days": 90,
+  "mean_actual": 107657.613165163,
+  "crps_mean": 30973.11255122624,
+  "crps_rel": 0.28770016017082617,
+  "cov80": 0.7333333333333333,
+  "cov94": 0.8111111111111111,
+  "mae_median": 35902.995752490526,
+  "wape_median": 0.33349239962630345,
+  "total_actual": 9689185.18486467,
+  "total_pred_median": 6738926.593166169,
+  "total_bias_pct": -30.448985496809943,
+  "total_in_94": false
+ }
+}

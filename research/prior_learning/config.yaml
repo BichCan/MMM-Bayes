@@ -1,0 +1,127 @@
+# Cấu hình học prior ROI hai giai đoạn (docs/model/prior-learning.md; Nhật ký D41–D46).
+# Mục ghi "CHỜ" phải điền trước commit chốt trước (D43). Sau commit, mọi thay đổi chỉ là phân tích độ nhạy.
+
+data:
+  train_dir: ../../data/processed/train_ingested   # đường dẫn tính từ research/prior_learning/
+  val_dir: ../../data/processed/val_ingested
+  id_col: timeseries_id
+  date_col: date
+  group_col: vertical          # Ngành (hiệu ứng cố định, D42)
+  currency_col: currency
+
+target:                        # D01 (đã chốt): doanh thu thực thu
+  name: net_revenue
+  plus: all_purchases_original_price
+  minus: all_purchases_gross_discount
+
+channels:
+  suffix: _spend
+  drop_if_total_zero: true     # tính trên train của từng công ty, ghi lại kênh bị bỏ
+  drop_if_constant: true
+
+events:                        # giai đoạn 1 (13/11/2026: sửa dòng "controls" cũ, còn sót từ kế hoạch PyMC-Marketing)
+  main: "Black Friday; Thanksgiving -> Cyber Monday (tính từ ngày, áp mọi công ty, như baseline)"
+  sensitivity:                 # D46 + rà soát 13/11/2026: một lượt fit lại 28 công ty, tag main_custom_events
+    event_cols: [christmas_window]   # cột có sẵn trong dữ liệu: 1/12 -> 26/12
+    us_holidays_usd_only: [memorial_day, labor_day, july4]   # chỉ công ty dùng USD
+
+seasonality:
+  yearly_fourier_order: 3      # khớp baseline
+  weekly_fourier_order: 2      # khớp baseline
+
+trend:
+  type: linear_changepoints
+  changepoint_spacing_days: 120
+
+adstock:
+  type: geometric
+  l_max: 28
+
+saturation:
+  type: hill
+  fix_slope: false             # D45 (đã chốt 11/11/2026): slope tự do; baseline dùng prior Gamma(3, 2)
+
+spend_scaling: max             # D45 (đã chốt 11/11/2026): chia max của train từng kênh (D06, mặc định thư viện)
+
+likelihood:
+  type: student_t
+  nu: "1 + Gamma(2, 0.1)"      # D23
+
+sampler:                       # giống notebook baseline
+  chains: 4
+  tune: 1000
+  draws: 1000
+  target_accept: 0.9
+  random_seed: 42
+
+diagnostics:                   # D17
+  rhat_max: 1.01
+  ess_min: 400
+  divergences_max: 0
+
+stage2:
+  # --- Dữ liệu vào (D44, D48, D52) ---
+  min_spend_share: 0.01           # D48 (đã chốt 12/11/2026): loại cặp có chi < 1% tổng chi train của công ty; bằng chứng trong Nhật ký
+  exclude_contraction_c: null     # D44 (đã chốt 12/11/2026, phương án b): KHÔNG loại theo độ co hẹp; likelihood = posterior/prior (Lunn [40])
+  clamp_prior_quantiles: [0.005, 0.995]   # D44: chỉ kẹp log p_prior ngoài khoảng phân vị này của mẫu posterior
+  roi_floor: 0.001                # ROI < 0,001 coi bằng 0,001 trước khi lấy log (ROI ≈ 0 về kinh tế; tránh log 0)
+  gmm_kmax: 4                     # mật độ log ROI: hỗn hợp chuẩn 1–4 thành phần, chọn bằng BIC
+  hdi_prob: 0.94
+  # --- Mô hình (D54, đề xuất 12/11/2026): θ = μ0 + α_ngành + γ_kênh + δ_ngành×kênh + u_công ty + b·x + σ·e ---
+  industry_effect: random         # random | fixed (D42 cũ, dùng cho độ nhạy)
+  covariate: log_spend_share      # log_spend_share | none
+  noise: normal                   # normal | student_t
+  noise_nu: 4
+  sigma_prior: halfnormal         # halfnormal | halfcauchy
+  structure: {industry: true, channel: true, cell: true, company: true}   # D55: tầng nào được bật (phương án chính: đủ)
+  tau_industry_prior: halfnormal  # halfnormal | halfcauchy. Chính: HalfNormal (Röver [50]); Half-Cauchy (Gelman [42], J < 5) là độ nhạy (13/11/2026)
+  priors:                         # D53, D54 (đề xuất): lý do trong Nhật ký
+    mu0: [0.0, 1.5]               # N(0; 1,5²): tâm ROI = 1, 95% ROI 0,05–19
+    tau_industry: 0.5             # HalfNormal(0,5): chỉ 3 ngành nên chặt hơn; biến thể Half-Cauchy(0; 0,5) dùng cùng thang
+    tau_channel: 1.0              # HalfNormal: 7 kênh
+    tau_cell: 0.5                 # HalfNormal: phần lệch riêng của ô ngành × kênh
+    tau_company: 0.5              # HalfNormal: công ty "giỏi quảng cáo" trên mọi kênh
+    b_spend: 0.5                  # N(0; 0,5²): hệ số của log tỷ trọng chi
+    sigma: 1.0                    # HalfNormal(1) (D53)
+    industry_fixed_sd: 1.0        # chỉ dùng khi industry_effect = fixed
+  sampler:                        # 13/11/2026 (người dùng chọn a): 0,95 + 1.000 mẫu trượt D17 ở 6/20 lần giả lập
+    chains: 4
+    tune: 1000
+    draws: 2000
+    target_accept: 0.99
+    random_seed: 2026
+  # --- Phân tích độ nhạy (mục 8): mỗi biến thể chỉ đổi một thành phần ---
+  # D55 (chốt 13/11/2026): so sánh cấu trúc bằng LOCO, cùng thước đo; quy tắc viết trước: giữ cấu trúc đầy đủ làm
+  # phương án chính; nếu cấu trúc đơn giản hơn tốt hơn thì báo cáo nguyên trạng, không đổi phương án chính (D43).
+  # Mọi cấu trúc giữ biến tỷ trọng chi để chỉ so phần phân cấp. Chạy: --mode loco --variant structure_...
+  sensitivity:
+    structure_pooled: {structure: {industry: false, channel: false, cell: false, company: false}}
+    structure_channel_only: {structure: {industry: false, channel: true, cell: false, company: false}}
+    structure_additive: {structure: {industry: true, channel: true, cell: false, company: false}}
+    structure_no_company: {structure: {industry: true, channel: true, cell: true, company: false}}
+    no_covariate: {covariate: none}
+    tau_industry_halfcauchy: {tau_industry_prior: halfcauchy}
+    industry_fixed: {industry_effect: fixed}
+    student_t: {noise: student_t}
+    sigma_hn05: {priors: {sigma: 0.5}}
+    sigma_halfcauchy: {sigma_prior: halfcauchy, priors: {sigma: 1.0}}
+    mu0_wide: {priors: {mu0: [0.0, 3.0]}}
+    spend_0005: {min_spend_share: 0.005}
+    spend_002: {min_spend_share: 0.02}
+    contraction_c005: {exclude_contraction_c: 0.05}
+    contraction_c010: {exclude_contraction_c: 0.10}
+    contraction_c020: {exclude_contraction_c: 0.20}
+
+default_prior_roi:             # HIERARCHICAL_PRIOR trong backend, viết thành log ROI ~ N(log 2, s_d^2), z = 1.881
+  median: 2.0
+  hdi_low: 1.2
+  hdi_high: 3.1
+
+sensitivity:
+  # trend HSGP: bỏ (12/11/2026), xem giới hạn trong docs/model/prior-learning.md mục 11
+  # lễ Mỹ chỉ cho USD: chuyển lên mục events.sensitivity (13/11/2026)
+
+compute:
+  cxx: C:/Users/Admin/miniforge3/envs/bayes/Library/bin/g++.exe   # g++ cho PyTensor; dùng dấu /
+
+outputs_dir: outputs

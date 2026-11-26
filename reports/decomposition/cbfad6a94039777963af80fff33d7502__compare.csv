@@ -1,0 +1,5 @@
+﻿variant,events,event_sd,fitted_over_actual,peak_fitted_over_actual,coverage94,events_pct,channels_pct,seasonality_pct,baseline_pct,roi_google_search,dev%_google_search,roi_google_shopping,dev%_google_shopping,roi_google_pmax,dev%_google_pmax,roi_google_display,dev%_google_display,roi_google_video,dev%_google_video,roi_meta_facebook,dev%_meta_facebook,roi___total__,dev%___total__
+base,Black Friday + Thanksgiving – Cyber Monday,0.3,0.83,0.727,0.934,1.4,26.2,0.8,71.6,1.53,0.0,1.85,0.0,1.57,0.0,2.06,0.0,2.03,0.0,1.76,0.0,1.74,0.0
+xmas,Black Friday + Thanksgiving – Cyber Monday + Christmas (1/12 – 26/12),0.3,0.854,0.817,0.937,6.6,24.9,0.5,68.0,1.5,-1.5,1.84,-0.6,1.56,-1.0,2.06,0.5,2.01,-1.1,1.7,-3.3,1.71,-1.9
+evsd1,Black Friday + Thanksgiving – Cyber Monday,1.0,0.847,0.779,0.94,3.7,25.2,0.7,70.5,1.5,-1.3,1.81,-2.1,1.57,-0.3,2.06,0.2,2.02,-0.6,1.72,-2.3,1.71,-2.0
+xmas_evsd1,Black Friday + Thanksgiving – Cyber Monday + Christmas (1/12 – 26/12),1.0,0.88,0.9,0.937,10.2,23.7,0.4,65.7,1.47,-3.6,1.81,-2.5,1.55,-1.2,2.06,0.3,1.99,-2.0,1.64,-6.4,1.67,-4.3

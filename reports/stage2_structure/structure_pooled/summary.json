@@ -1,0 +1,34 @@
+{
+  "variant": "structure_pooled",
+  "n_companies": 28,
+  "d17_pass": 13,
+  "n_pairs": 113,
+  "n_pairs_d17_both": 50,
+  "lpd_full_minus_alt_mean": 0.021753353719828672,
+  "lpd_full_minus_alt_median": 0.0074667708613881945,
+  "share_pairs_full_better": 0.62,
+  "cover_full": 0.8604651162790697,
+  "cover_alt": 0.8604651162790697,
+  "width_full_median": 4.4679221354465835,
+  "width_alt_median": 4.4475825552926915,
+  "by_industry": [
+    {
+      "group_full": "Apparel",
+      "size": 17,
+      "mean": 0.023,
+      "median": 0.014
+    },
+    {
+      "group_full": "Beauty & Fitness",
+      "size": 19,
+      "mean": -0.052,
+      "median": -0.012
+    },
+    {
+      "group_full": "Home & Garden",
+      "size": 14,
+      "mean": 0.12,
+      "median": 0.031
+    }
+  ]
+}

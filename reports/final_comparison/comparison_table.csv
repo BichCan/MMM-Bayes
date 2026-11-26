@@ -1,0 +1,5 @@
+﻿doi_chung,cau_hoi,n_cap,n_cong_ty,lpd_diff_mean,lpd_diff_median,ty_le_cap_day_du_tot_hon,do_phu_day_du,do_phu_doi_chung,do_rong_day_du_trung_vi,do_rong_doi_chung_trung_vi,ghi_chu
+Không gộp (tiên nghiệm ngầm giai đoạn 1),Phân cấp có giúp so với để mỗi công ty tự học không,113,28,0.2319,0.0603,0.5664,0.8462,0.8654,4.503,5.11,các cặp có LOCO bản chính đạt D17
+Tiên nghiệm mặc định của ứng dụng,Tiên nghiệm học được có hơn tiên nghiệm đặt tay không,113,28,5.9087,-0.0117,0.4956,0.8462,0.5962,4.503,1.476,các cặp có LOCO bản chính đạt D17
+Gộp hết (một ROI chung),"Có cần phân biệt kênh, ngành, công ty không",50,13,0.0218,0.0075,0.62,0.8605,0.8605,4.468,4.448,chỉ các cặp cả hai đạt D17; đối chứng đạt D17 ở 13/28 công ty
+Chỉ có tầng kênh,"Tầng ngành, ô và công ty có giúp không",49,12,0.0631,-0.0028,0.4694,0.875,0.875,4.48,4.467,chỉ các cặp cả hai đạt D17; đối chứng đạt D17 ở 12/28 công ty

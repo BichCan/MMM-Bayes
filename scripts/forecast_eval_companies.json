@@ -1,0 +1,12 @@
+{
+  "purpose": "6 công ty đánh giá dự báo trên tập test (docs/prior-learning.md mục 7.4), chọn TRƯỚC khi chạy",
+  "method": "Mỗi ngành lấy 2 công ty: random.Random(2026).sample(sorted(cid của ngành), 2), lần lượt theo ngành xếp a-z (Apparel, Beauty & Fitness, Home & Garden); danh sách 28 cid lấy từ data/processed/train_ingested",
+  "companies": [
+    {"cid": "1f064c830243a1e4f6cb97856b63a76e", "industry": "Apparel", "n_train": 1305, "currency": "USD"},
+    {"cid": "7b931b65f91d4ae452ad55dd221c1072", "industry": "Apparel", "n_train": 1179, "currency": "USD"},
+    {"cid": "79d11f29f8848fc8589385ace51d7a98", "industry": "Beauty & Fitness", "n_train": 1440, "currency": "GBP"},
+    {"cid": "d8b130f0c4354657f62e8bf34db4939b", "industry": "Beauty & Fitness", "n_train": 652, "currency": "GBP"},
+    {"cid": "2503bb38f4348c75a2a5242ad0eeb5a8", "industry": "Home & Garden", "n_train": 1046, "currency": "EUR"},
+    {"cid": "2d84710b67b855c77053d82382d354f8", "industry": "Home & Garden", "n_train": 902, "currency": "GBP"}
+  ]
+}

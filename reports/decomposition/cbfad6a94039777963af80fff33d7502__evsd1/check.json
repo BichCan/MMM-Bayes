@@ -1,0 +1,83 @@
+{
+  "prior": "default",
+  "seconds": 429,
+  "n_days": 1052,
+  "events": [
+    "Black Friday",
+    "Thanksgiving – Cyber Monday"
+  ],
+  "event_sd": 1.0,
+  "fitted_over_actual": 0.8471991776527714,
+  "coverage94": 0.9401140684410646,
+  "max_abs_diff_sum_vs_fitted": 7.275957614183426e-12,
+  "channels": [
+    "google_search_spend",
+    "google_shopping_spend",
+    "google_pmax_spend",
+    "google_display_spend",
+    "google_video_spend",
+    "meta_facebook_spend"
+  ],
+  "seed": 2026,
+  "sampler": {
+    "chains": 4,
+    "warmup": 1000,
+    "draws": 2000,
+    "target_accept": 0.99
+  },
+  "d17": {
+    "passed": false,
+    "rhat": {
+      "value": 1.006,
+      "threshold": 1.01,
+      "passed": true
+    },
+    "ess": {
+      "value": 244,
+      "threshold": 400,
+      "passed": false
+    },
+    "divergences": {
+      "value": 0,
+      "threshold": 0,
+      "passed": true
+    }
+  },
+  "worst_parameters": [
+    {
+      "name": "Adstock (tốc độ giảm) · google_search_spend",
+      "rhat": 1.005,
+      "ess_bulk": 580,
+      "ess_tail": 244,
+      "passed": false
+    },
+    {
+      "name": "Bão hòa (độ dốc) · google_search_spend",
+      "rhat": 1.006,
+      "ess_bulk": 593,
+      "ess_tail": 306,
+      "passed": false
+    },
+    {
+      "name": "Bão hòa (độ dốc) · google_shopping_spend",
+      "rhat": 1.001,
+      "ess_bulk": 1260,
+      "ess_tail": 1078,
+      "passed": true
+    },
+    {
+      "name": "Bão hòa (EC50) · google_search_spend",
+      "rhat": 1.003,
+      "ess_bulk": 1358,
+      "ess_tail": 1328,
+      "passed": true
+    },
+    {
+      "name": "Bão hòa (độ dốc) · google_pmax_spend",
+      "rhat": 1.0,
+      "ess_bulk": 3251,
+      "ess_tail": 2243,
+      "passed": true
+    }
+  ]
+}

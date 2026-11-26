@@ -1,0 +1,25 @@
+{
+  "holdout": "2d84710b67b855c77053d82382d354f8",
+  "industry": "Home & Garden",
+  "n_pairs_train": 109,
+  "n_companies_train": 27,
+  "held_out_channels": [
+    "google_display",
+    "google_pmax",
+    "google_search",
+    "google_shopping"
+  ],
+  "D17": {
+    "max_rhat": 1.0031114257063567,
+    "min_ess_bulk": 1775.122644695108,
+    "min_ess_tail": 1185.5062183831737,
+    "worst_rhat_param": "tau_channel",
+    "divergences": 0,
+    "tree_depth_mean": 9.739,
+    "share_max_treedepth": 0.00075,
+    "pass": true
+  },
+  "seconds": 2923,
+  "variant": "main",
+  "seed": 2026
+}

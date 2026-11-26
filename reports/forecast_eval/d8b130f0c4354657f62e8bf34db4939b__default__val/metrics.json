@@ -1,0 +1,140 @@
+{
+ "company": "d8b130f0c4354657f62e8bf34db4939b",
+ "prior": "default",
+ "split": "val",
+ "seed": 2026,
+ "sampler": {
+  "chains": 4,
+  "warmup": 1000,
+  "draws": 1000,
+  "target_accept": 0.99
+ },
+ "git_commit": "20bf4a19b30711a4bd12c25863640f7676e54182",
+ "seconds": 98,
+ "fit_window": [
+  "2021-03-24",
+  "2023-01-04",
+  652
+ ],
+ "horizon": [
+  "2023-01-05",
+  "2023-04-04",
+  90
+ ],
+ "d17": {
+  "passed": true,
+  "rhat": {
+   "value": 1.004,
+   "threshold": 1.01,
+   "passed": true
+  },
+  "ess": {
+   "value": 1545,
+   "threshold": 400,
+   "passed": true
+  },
+  "divergences": {
+   "value": 0,
+   "threshold": 0,
+   "passed": true
+  }
+ },
+ "worst_parameters": [
+  {
+   "name": "Hệ số chặn",
+   "rhat": 1.003,
+   "ess_bulk": 1545,
+   "ess_tail": 2050,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 2",
+   "rhat": 1.004,
+   "ess_bulk": 1628,
+   "ess_tail": 1635,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 6",
+   "rhat": 1.002,
+   "ess_bulk": 1655,
+   "ess_tail": 2184,
+   "passed": true
+  },
+  {
+   "name": "Bão hòa (EC50) · meta_facebook_spend",
+   "rhat": 1.003,
+   "ess_bulk": 2488,
+   "ess_tail": 1661,
+   "passed": true
+  },
+  {
+   "name": "Trend · nút 3",
+   "rhat": 1.001,
+   "ess_bulk": 1686,
+   "ess_tail": 2314,
+   "passed": true
+  }
+ ],
+ "skipped": [],
+ "priors": {
+  "google_search_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "google_display_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  },
+  "meta_facebook_spend": {
+   "source": "default",
+   "median": 2.0,
+   "hdi_low": 1.2,
+   "hdi_high": 3.1,
+   "mu": 0.6931471805599453,
+   "sigma": 0.2522808492017932,
+   "fallback_reason": null
+  }
+ },
+ "roi": {
+  "google_search_spend": {
+   "median": 1.7096906161458714,
+   "q03": 1.1167127046996494,
+   "q97": 2.5586362260644973
+  },
+  "google_display_spend": {
+   "median": 2.06396304508623,
+   "q03": 1.2979419150801945,
+   "q97": 3.2954286312387375
+  },
+  "meta_facebook_spend": {
+   "median": 3.2783955654027066,
+   "q03": 2.482524265823352,
+   "q97": 4.5516112299755305
+  }
+ },
+ "metrics": {
+  "n_days": 90,
+  "mean_actual": 2374.799138712389,
+  "crps_mean": 647.9141668758041,
+  "crps_rel": 0.2728290390180543,
+  "cov80": 0.6,
+  "cov94": 0.8777777777777778,
+  "mae_median": 875.8467262145242,
+  "wape_median": 0.3688087602597862,
+  "total_actual": 213731.922484115,
+  "total_pred_median": 142347.7198432602,
+  "total_bias_pct": -33.39894284914797,
+  "total_in_94": false
+ }
+}

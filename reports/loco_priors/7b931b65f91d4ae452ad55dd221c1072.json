@@ -1,0 +1,26 @@
+{
+  "holdout": "7b931b65f91d4ae452ad55dd221c1072",
+  "industry": "Apparel",
+  "n_pairs_train": 108,
+  "n_companies_train": 27,
+  "held_out_channels": [
+    "google_pmax",
+    "google_search",
+    "google_shopping",
+    "meta_facebook",
+    "meta_instagram"
+  ],
+  "D17": {
+    "max_rhat": 1.0024092508818012,
+    "min_ess_bulk": 1178.5940744816635,
+    "min_ess_tail": 551.7655631811597,
+    "worst_rhat_param": "tau_company",
+    "divergences": 0,
+    "tree_depth_mean": 9.67,
+    "share_max_treedepth": 0.001375,
+    "pass": true
+  },
+  "seconds": 1690,
+  "variant": "main",
+  "seed": 2026
+}

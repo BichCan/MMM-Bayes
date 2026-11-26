@@ -1,0 +1,20 @@
+name: meta_ads
+platform: meta_ads
+description: Mapping template chuẩn cho dữ liệu xuất từ Meta Ads (Facebook/Instagram)
+mapping:
+  date:
+    - Reporting Starts
+    - Day
+    - Date
+  spend:
+    - Amount Spent (USD)
+    - Amount spent
+    - Spend
+  impressions:
+    - Impressions
+  clicks:
+    - Link Clicks
+    - Clicks (All)
+  conversions:
+    - Purchases
+    - Results

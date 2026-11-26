@@ -1,0 +1,284 @@
+---
+title: "MMM"
+output: word_document
+date: "2026-08-08"
+---
+
+```{r setup, include=FALSE}
+setwd("C:/Users/Admin/Downloads/MMM")
+library("dplyr")
+library("psych")
+data <- read.csv("C:/Users/Admin/Downloads/MMM/data/processed/train_processed_v2.csv",header=TRUE)
+View(data)
+data2 <- read.csv("C:/Users/Admin/Downloads/MMM/data/raw/conjura_mmm_data_cleaned.csv")
+View(data2)
+str(data2)
+head(data2)
+glimpse(data2)
+summary(data2)
+describe(data2)
+attach(data2)
+#số doanh nghiệp
+n_distinct(ORGANISATION_ID)
+```
+```{r}
+#Số lĩnh vực lớn
+n_distinct(ORGANISATION_VERTICAL)
+```
+```{r}
+#Số lĩnh vực nhỏ thuộc 16 lv lớn
+n_distinct(ORGANISATION_SUBVERTICAL)
+```
+```{r}
+#số cùng lãnh thổ hoạt động cơ sở
+n_distinct(ORGANISATION_PRIMARY_TERRITORY_NAME)
+```
+```{r}
+# số vùng lãnh thổ hoạt động thực tế
+n_distinct(TERRITORY_NAME)
+```
+```{r}
+#Các đơn vị tiền tệ
+table(CURRENCY_CODE)
+n_distinct(CURRENCY_CODE)
+```
+```{r}
+#tỉ lệ missing values của từng thuộc tính
+library("naniar")
+vis_miss(data)   # Trực quan hóa tỷ lệ missing
+
+# Hoặc tính toán cụ thể:
+colSums(is.na(data2)) / nrow(data2) * 100  # % missing theo từng cột
+```
+```{r}
+library(dplyr)
+
+# Báo cáo tổng hợp các vấn đề về giá trị rỗng/trống
+report <- data2 %>%
+  summarise(
+    # Số lượng NA trong các cột số
+    across(where(is.numeric), ~ sum(is.na(.x)), .names = "NA_{.col}"),
+    # Số lượng chuỗi rỗng (sau khi trim) trong các cột chữ
+    across(where(is.character), ~ sum(trimws(.x) == "", na.rm = TRUE), .names = "BLANK_{.col}")
+  )
+
+print(report)
+
+# In ra danh sách các hàng có chuỗi rỗng để kiểm tra thủ công
+rows_with_blank_strings <- data2 %>%
+  filter(if_any(where(is.character), ~ trimws(.) == ""))
+
+print(rows_with_blank_strings)
+
+```
+```{r}
+# Tìm các hàng bị trống ở cả 2 cột
+rows_blank <- data2[trimws(data2$ORGANISATION_VERTICAL) == "" & 
+                   trimws(data2$ORGANISATION_SUBVERTICAL) == "", ]
+# Xem thử các cột khác của những hàng này (ví dụ cột chi phí, doanh số)
+# Nếu chúng là các dòng Total/Sum, cột "channel" có thể là "Total" hoặc cột "date" có thể là cuối tháng.
+nrow(rows_blank)
+head(rows_blank)
+View(rows_blank)
+n_distinct(rows_blank$ORGANISATION_ID)
+```
+
+```{r}
+# Boxplot cho từng biến số
+boxplot(FIRST_PURCHASES, main="Boxplot của biến FIRST_PURCHASES")
+
+# Hoặc vẽ cho nhiều biến cùng lúc
+library(ggplot2)
+library(tidyr)
+data2 %>%
+  select(where(is.numeric)) %>%
+  pivot_longer(everything()) %>%
+  ggplot(aes(y = value, x = name)) +
+  geom_boxplot() +
+  coord_flip()
+# Vẽ boxplot hoặc histogram chỉ trên những dòng có giá trị ở cột đó (không có NA)
+df_clean_plot <- na.omit(data2$FIRST_PURCHASES) # Lọc tạm
+ggplot(data = data2, aes(x = FIRST_PURCHASES)) + 
+  geom_histogram()  # Tự động bỏ qua NA
+```
+```{r}
+options(max.print = 999999)
+table(DATE_DAY)
+```
+```{r}
+library(tidyverse)    # Dùng để thao tác dữ liệu và vẽ biểu đồ
+library(ggplot2)      # Vẽ biểu đồ đẹp
+library(corrplot)     # Vẽ ma trận tương quan
+library(forecast)     # Hàm ACF, CCF
+install.packages("PerformanceAnalytics")
+library(PerformanceAnalytics)  # Ma trận tương quan đẹp
+library(gridExtra)    # Sắp xếp nhiều biểu đồ trên cùng trang
+#Kiểm tra phân cấp: đếm số lượng
+# Đếm số lượng TERRITORY_NAME và ORGANISATION_ID
+data2 %>% summarise(
+  n_territory = n_distinct(TERRITORY_NAME),
+  n_org = n_distinct(ORGANISATION_ID)
+)
+```
+```{r}
+territory_counts <- data2 %>%
+  filter(TERRITORY_NAME != "All Territories") %>%
+  group_by(TERRITORY_NAME) %>%
+  summarise(n_rows = n(), 
+            n_org = n_distinct(ORGANISATION_ID),
+            date_min = min(DATE_DAY),
+            date_max = max(DATE_DAY)) %>%
+  arrange(desc(n_rows))
+
+print(territory_counts)
+```
+```{r}
+library(dplyr)
+
+# Tách thành 2 dataframe
+df_global <- data2 %>% filter(TERRITORY_NAME == "All Territories")
+df_detailed <- data2 %>% filter(TERRITORY_NAME != "All Territories")
+
+# Kiểm tra số dòng
+cat("Số dòng All Territories:", nrow(df_global), "\n")
+cat("Số dòng chi tiết theo vùng:", nrow(df_detailed), "\n")
+write.csv(df_global, "data_global.csv", row.names = TRUE)
+write.csv(df_detailed, "data_detailed.csv", row.names = TRUE)
+```
+```{r}
+#Tiền xử lí file detailed data
+View(df_detailed)
+colSums(is.na(df_detailed)) / nrow(df_detailed) * 100
+```
+```{r}
+setwd("C:/Users/Admin/Downloads/MMM")
+# Cách 1: Chỉ định rõ repository CRAN chính
+install.packages("https://cran.r-project.org/src/contrib/Archive/holidays/holidays_1.0.1.tar.gz", repos = NULL, type = "source")
+library(dplyr)
+library(lubridate)
+library(holidays) # Để xác định ngày lễ
+# Bước 1: Đọc dữ liệu
+df <- read.csv("data/raw/conjura_mmm_data.csv",header=TRUE)
+
+# Bước 2: Chuyển cột DATE_DAY sang dạng ngày tháng (Date)
+df$DATE_DAY <- as.Date(df$DATE_DAY, format = "%Y-%m-%d")
+
+# Bước 3: Tạo các biến Mùa vụ Global (Toàn cục) -----------------
+df <- df %>%
+  mutate(
+    Year = year(DATE_DAY),
+    Month = month(DATE_DAY),
+    Day_Of_Month = day(DATE_DAY),
+    Day_Of_Week = wday(DATE_DAY, week_start = 1), # 1=Thứ 2, 7=Chủ nhật
+    Is_Weekend = if_else(Day_Of_Week >= 6, 1, 0),
+    Month_Sin = sin(2 * pi * Month / 12),
+    Month_Cos = cos(2 * pi * Month / 12)
+  )
+
+# Bước 4: Biến Xu hướng toàn cục (Trend) -----------------
+min_date <- min(df$DATE_DAY)
+df$Trend <- as.numeric(df$DATE_DAY - min_date)
+
+# Bước 5: Biến Xu hướng chi tiết theo tổ chức (Org_Trend) -----------------
+# "Detailed" vì nó được tính riêng cho từng ORGANISATION_ID
+df <- df %>%
+  group_by(ORGANISATION_ID) %>%
+  mutate(Org_Trend = as.numeric(DATE_DAY - min(DATE_DAY))) %>%
+  ungroup()
+
+# 1. Cài đặt và load gói timeDate (chỉ cần chạy 1 lần nếu chưa có)
+if(!require(timeDate)) install.packages("timeDate")
+library(timeDate)
+#HÀM LẤY NGÀY LỄ
+get_holiday_advanced <- function(date, territory, org_territory) {
+  
+  if (is.na(date) || is.na(territory)) return(0)
+  
+  yr <- as.integer(format(date, "%Y"))
+  holidays <- c()
+  
+  # Logic quyết định quốc gia
+  if (territory == "All Territories") {
+    country <- org_territory
+  } else {
+    country <- territory
+  }
+  
+  # Gọi hàm từ timeDate bằng dấu :: chính xác
+  if (country == "US") {
+    holidays <- as.Date(timeDate::holidayNYSE(yr))
+  } else if (country == "UK") {
+    holidays <- as.Date(timeDate::holidayLONDON(yr))
+  } else if (country == "Netherlands") {
+    # Nếu bạn vẫn gặp lỗi "could not find function holidayNETHERLANDS", 
+    # thì do phiên bản timeDate cũ. Mình sẽ thay thế bằng danh sách thủ công bên dưới.
+    # holidays <- as.Date(timeDate::holidayNETHERLANDS(yr)) 
+    
+    # THAY BẰNG FALLBACK THỦ CÔNG CHO HÀ LAN (để chạy được ngay):
+    holidays <- as.Date(c(
+      paste0(yr, "-01-01"), # New Year
+      paste0(yr, "-04-27"), # King's Day
+      paste0(yr, "-12-05"), # Sinterklaas
+      paste0(yr, "-12-25"), # Christmas
+      paste0(yr, "-12-26")  # Boxing Day (có ở Hà Lan)
+    ))
+    
+  } else if (country == "New Zealand") {
+    holidays <- as.Date(timeDate::holidayNZ(yr))
+  } else if (country == "Italy") {
+    holidays <- as.Date(timeDate::holidayITALY(yr))
+  } else if (country == "Hong Kong") {
+    holidays <- as.Date(timeDate::holidayHONGKONG(yr))
+  } else if (country == "Germany") {
+    holidays <- as.Date(timeDate::holidayGERMANY(yr))
+  } else if (country == "Switzerland") {
+    holidays <- as.Date(timeDate::holidaySWITZERLAND(yr))
+  } else if (country == "Australia") {
+    holidays <- as.Date(timeDate::holidayAUSTRALIA(yr))
+  } else if (country == "Sweden") {
+    holidays <- as.Date(timeDate::holidaySWEDEN(yr))
+  } else if (country == "Austria") {
+    holidays <- as.Date(timeDate::holidayAUSTRIA(yr))
+  } else if (country == "Canada") {
+    holidays <- as.Date(timeDate::holidayCANADA(yr))
+  } else if (country == "Ireland") {
+    holidays <- as.Date(timeDate::holidayIRELAND(yr))
+  } else if (country == "Norway") {
+    holidays <- as.Date(timeDate::holidayNORWAY(yr))
+  } else if (country == "France") {
+    holidays <- as.Date(timeDate::holidayFRANCE(yr))
+  } else if (country == "Japan") {
+    holidays <- as.Date(timeDate::holidayJAPAN(yr))
+  } else if (country == "Spain") {
+    holidays <- as.Date(timeDate::holidaySPAIN(yr))
+  } else if (country == "Denmark") {
+    holidays <- as.Date(timeDate::holidayDENMARK(yr))
+  } else {
+    # Fallback cho các nước không có trong list
+    holidays <- as.Date(c(paste0(yr, "-01-01"), paste0(yr, "-12-25")))
+  }
+  
+  return(ifelse(date %in% holidays, 1, 0))
+}
+
+
+# Áp dụng vào DataFrame
+df$Is_Holiday <- mapply(get_holiday_advanced, 
+                        df$DATE_DAY, 
+                        df$TERRITORY_NAME, 
+                        df$ORGANISATION_PRIMARY_TERRITORY_NAME)
+ # Bước 7: Tạo biến kỳ lương (đầu tháng/cuối tháng) ---------------------
+df <- df %>%
+  mutate(
+    Is_Beginning_Of_Month = if_else(Day_Of_Month <= 5, 1, 0),
+    Is_End_Of_Month = if_else(Day_Of_Month >= 25, 1, 0)
+  )
+
+# Kiểm tra kết quả
+head(df)
+
+# Bước 8: Lưu file (đã có đủ biến mùa vụ, chưa Log/Adstock/Scaling)
+write.csv(df, "data/processed/conjura_with_seasonality.csv", row.names = FALSE)
+ls("package:timeDate")
+```
+

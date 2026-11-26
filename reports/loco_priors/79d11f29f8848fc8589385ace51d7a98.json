@@ -1,0 +1,25 @@
+{
+  "holdout": "79d11f29f8848fc8589385ace51d7a98",
+  "industry": "Beauty & Fitness",
+  "n_pairs_train": 109,
+  "n_companies_train": 27,
+  "held_out_channels": [
+    "google_pmax",
+    "google_search",
+    "google_shopping",
+    "meta_facebook"
+  ],
+  "D17": {
+    "max_rhat": 1.0026239435580637,
+    "min_ess_bulk": 1657.9854425827587,
+    "min_ess_tail": 1196.6536876900338,
+    "worst_rhat_param": "sigma",
+    "divergences": 0,
+    "tree_depth_mean": 9.695875,
+    "share_max_treedepth": 0.00225,
+    "pass": true
+  },
+  "seconds": 1794,
+  "variant": "main",
+  "seed": 2026
+}

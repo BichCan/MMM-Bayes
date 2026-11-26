@@ -1,0 +1,19 @@
+name: tiktok_ads
+platform: tiktok_ads
+description: Mapping template chuẩn cho dữ liệu xuất từ TikTok Ads
+mapping:
+  date:
+    - Stat Date
+    - Date
+    - date
+  spend:
+    - Cost
+    - Total Cost
+    - Spend
+  impressions:
+    - Impressions
+  clicks:
+    - Clicks
+  conversions:
+    - Conversions
+    - Complete Payment

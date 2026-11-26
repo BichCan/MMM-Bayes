@@ -1,0 +1,51 @@
+[
+ {
+  "channel_name": "google_search_spend",
+  "roi_mean": 1.5049993671751194,
+  "roi_ci_lower": 1.0270450538044797,
+  "roi_ci_upper": 1.9836485946692946,
+  "contribution_pct_mean": 4.016146648279555
+ },
+ {
+  "channel_name": "google_shopping_spend",
+  "roi_mean": 1.8138052163229947,
+  "roi_ci_lower": 1.249625968132005,
+  "roi_ci_upper": 2.3824817632702486,
+  "contribution_pct_mean": 7.544538264271358
+ },
+ {
+  "channel_name": "google_pmax_spend",
+  "roi_mean": 1.567674459882998,
+  "roi_ci_lower": 0.925402051458002,
+  "roi_ci_upper": 2.24615323720484,
+  "contribution_pct_mean": 0.24369052794086746
+ },
+ {
+  "channel_name": "google_display_spend",
+  "roi_mean": 2.0589439400622154,
+  "roi_ci_lower": 1.1279785073182595,
+  "roi_ci_upper": 3.019334391442254,
+  "contribution_pct_mean": 0.028689975506988503
+ },
+ {
+  "channel_name": "google_video_spend",
+  "roi_mean": 2.017061880582016,
+  "roi_ci_lower": 1.2011623935888538,
+  "roi_ci_upper": 2.8430662183673285,
+  "contribution_pct_mean": 0.5398404170454859
+ },
+ {
+  "channel_name": "meta_facebook_spend",
+  "roi_mean": 1.7164573042460163,
+  "roi_ci_lower": 1.2961491170126904,
+  "roi_ci_upper": 2.1208799220072545,
+  "contribution_pct_mean": 8.912346170946304
+ },
+ {
+  "channel_name": "__total__",
+  "roi_mean": 1.7086493451121603,
+  "roi_ci_lower": 1.4198284159023622,
+  "roi_ci_upper": 1.9880824418997014,
+  "contribution_pct_mean": 21.285252003990557
+ }
+]

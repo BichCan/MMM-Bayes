@@ -1,0 +1,63 @@
+# Cấu hình mặc định khi fit mô hình (Bước 4).
+# Ngưỡng chẩn đoán (R-hat, ESS, divergence) không nằm ở đây: người dùng chỉnh trong Cài đặt.
+
+sampler:
+  chains: 4
+  warmup: 1000
+  draws: 1000
+  target_accept: 0.99
+
+# Dùng khi đặt MMM_SAMPLER=fast (chạy thử nhanh, kết quả không đủ tin cậy để báo cáo).
+fast_sampler:
+  chains: 2
+  warmup: 200
+  draws: 200
+  target_accept: 0.9
+
+# Ước lượng thời gian hiển thị trước khi fit: base + per_channel × số kênh (phút), tối thiểu min_minutes.
+estimate:
+  base_minutes: 2
+  per_channel_minutes: 2
+  min_minutes: 3
+# TODO: đo lại ước lượng thời gian sau khi đổi target_accept lên 0.99 (cần fit thật trên máy chạy production).
+
+# Cách chạy sampler. Máy không có trình biên dịch C++ (g++) dùng NUMBA; có g++ thì bỏ compile_mode để dùng mặc định của PyTensor.
+# cores: "auto" = min(số chain, số lõi CPU); đặt số nguyên để cố định. Mỗi tiến trình tự biên dịch mô hình (vài phút lần đầu).
+engine:
+  compile_mode: NUMBA
+  cores: auto
+  # Kênh có tỷ trọng chi dưới ngưỡng này: cảnh báo ở bước mapping, và bị loại trước khi fit (D50).
+  drop_channel_below_share: 0.001
+
+# Prior ROI học được từ nghiên cứu giai đoạn 2 (D57-D59). Tệp là bản sao của
+# research/prior_learning/outputs/stage2/main/full/learned_priors_export.csv; thiếu hoặc hỏng thì dùng prior mặc định chung.
+# learned_prior_min_share: kênh chiếm dưới tỷ trọng chi này không dùng prior học được mà dùng prior mặc định.
+# channel_keywords: kênh học được -> các cách khớp; mỗi cách là danh sách từ phải cùng có trong tên cột (hoặc tên kênh).
+# Từ dưới 4 ký tự (fb, ig) phải là một từ riêng. Tên chỉ có "meta" hoặc "google" không khớp kênh nào.
+priors:
+  learned_file: configs/priors/learned_priors_export.csv
+  model_version: "Giai đoạn 2 · main/full (D43–D59)"
+  n_companies: 28
+  other_industry: "(khác)"
+  learned_prior_min_share: 0.01
+  channel_keywords:
+    google_search: [[google, search]]
+    google_shopping: [[google, shopping]]
+    google_pmax: [[pmax], [performance, max]]
+    google_display: [[google, display]]
+    google_video: [[google, video], [youtube]]
+    meta_facebook: [[facebook], [fb]]
+    meta_instagram: [[instagram], [ig]]
+    meta_other: [[meta, other]]
+    tiktok: [[tiktok]]
+
+# Ngưỡng cờ nhận diện yếu của tham số kênh. ĐỀ XUẤT, chưa chốt: được ghi kèm kết quả để người dùng biết.
+# beta_min: β (hệ số của đường bão hòa, doanh thu chia trung vị) có trung vị dưới ngưỡng thì gắn cờ.
+# k_min: trung vị điểm bão hòa K dưới ngưỡng. lambda_max: phân vị 97 của λ adstock hình học vượt ngưỡng.
+# contraction_min: posterior thu hẹp phương sai so với prior ít hơn ngưỡng thì coi là chưa học được từ dữ liệu.
+weak_identification:
+  note: "Ngưỡng đề xuất, chưa chốt"
+  beta_min: 0.10
+  k_min: 0.15
+  lambda_max: 0.95
+  contraction_min: 0.10

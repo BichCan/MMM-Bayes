@@ -1,0 +1,1563 @@
+g++ not available, if using conda: `conda install gxx`
+[start] stage1prior:cbfad6a9
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_google_search_spend, ec_google_search_spend, slope_google_search_spend, roi_google_search_spend, alpha_google_shopping_spend, ec_google_shopping_spend, slope_google_shopping_spend, roi_google_shopping_spend, alpha_google_pmax_spend, ec_google_pmax_spend, slope_google_pmax_spend, roi_google_pmax_spend, alpha_google_display_spend, ec_google_display_spend, slope_google_display_spend, roi_google_display_spend, alpha_google_video_spend, ec_google_video_spend, slope_google_video_spend, roi_google_video_spend, alpha_meta_facebook_spend, ec_meta_facebook_spend, slope_meta_facebook_spend, roi_meta_facebook_spend, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 688 seconds.
+[done] stage1prior:cbfad6a9: 739 s, D17 passed = False
+[start] stage1prior:21ae5756
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_google_search_spend, ec_google_search_spend, slope_google_search_spend, roi_google_search_spend, alpha_google_shopping_spend, ec_google_shopping_spend, slope_google_shopping_spend, roi_google_shopping_spend, alpha_google_pmax_spend, ec_google_pmax_spend, slope_google_pmax_spend, roi_google_pmax_spend, alpha_meta_facebook_spend, ec_meta_facebook_spend, slope_meta_facebook_spend, roi_meta_facebook_spend, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 338 seconds.
+[done] stage1prior:21ae5756: 369 s, D17 passed = True
+[start] stage1prior:672c53b9
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_google_search_spend, ec_google_search_spend, slope_google_search_spend, roi_google_search_spend, alpha_google_shopping_spend, ec_google_shopping_spend, slope_google_shopping_spend, roi_google_shopping_spend, alpha_google_pmax_spend, ec_google_pmax_spend, slope_google_pmax_spend, roi_google_pmax_spend, alpha_google_video_spend, ec_google_video_spend, slope_google_video_spend, roi_google_video_spend, alpha_meta_facebook_spend, ec_meta_facebook_spend, slope_meta_facebook_spend, roi_meta_facebook_spend, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 969 seconds.
+[done] stage1prior:672c53b9: 1011 s, D17 passed = True
+{
+ "stage1_default_prior": {
+  "rows": [
+   {
+    "company": "cbfad6a9",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.753,
+    "stage1_median": 1.65,
+    "contraction": 0.869,
+    "log_deviation": 0.06,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_shopping_spend",
+    "app_median": 1.833,
+    "stage1_median": 1.499,
+    "contraction": 0.755,
+    "log_deviation": 0.201,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_search_spend",
+    "app_median": 1.508,
+    "stage1_median": 0.986,
+    "contraction": 0.649,
+    "log_deviation": 0.425,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_video_spend",
+    "app_median": 1.982,
+    "stage1_median": 1.759,
+    "contraction": 0.393,
+    "log_deviation": 0.12,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_pmax_spend",
+    "app_median": 1.543,
+    "stage1_median": 0.293,
+    "contraction": -0.069,
+    "log_deviation": 1.66,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_display_spend",
+    "app_median": 1.998,
+    "stage1_median": 12.106,
+    "contraction": 0.059,
+    "log_deviation": 1.802,
+    "counted": false
+   },
+   {
+    "company": "21ae5756",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.664,
+    "stage1_median": 1.188,
+    "contraction": 0.685,
+    "log_deviation": 0.337,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_pmax_spend",
+    "app_median": 2.538,
+    "stage1_median": 3.352,
+    "contraction": 0.747,
+    "log_deviation": 0.278,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_shopping_spend",
+    "app_median": 2.055,
+    "stage1_median": 2.824,
+    "contraction": 0.667,
+    "log_deviation": 0.318,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_search_spend",
+    "app_median": 1.908,
+    "stage1_median": 1.739,
+    "contraction": 0.288,
+    "log_deviation": 0.093,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.288,
+    "stage1_median": 0.719,
+    "contraction": 0.565,
+    "log_deviation": 0.584,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_search_spend",
+    "app_median": 1.543,
+    "stage1_median": 0.73,
+    "contraction": 0.479,
+    "log_deviation": 0.749,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_pmax_spend",
+    "app_median": 2.472,
+    "stage1_median": 3.378,
+    "contraction": 0.704,
+    "log_deviation": 0.312,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_video_spend",
+    "app_median": 1.774,
+    "stage1_median": 2.985,
+    "contraction": 0.185,
+    "log_deviation": 0.52,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_shopping_spend",
+    "app_median": 1.898,
+    "stage1_median": 1.573,
+    "contraction": 0.065,
+    "log_deviation": 0.188,
+    "counted": false
+   }
+  ],
+  "counted": 8,
+  "within": 1
+ },
+ "stage1_matched_prior": {
+  "rows": [
+   {
+    "company": "cbfad6a9",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.638,
+    "stage1_median": 1.65,
+    "contraction": 0.869,
+    "log_deviation": 0.008,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_shopping_spend",
+    "app_median": 1.596,
+    "stage1_median": 1.499,
+    "contraction": 0.755,
+    "log_deviation": 0.063,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_search_spend",
+    "app_median": 0.949,
+    "stage1_median": 0.986,
+    "contraction": 0.649,
+    "log_deviation": 0.038,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_video_spend",
+    "app_median": 1.657,
+    "stage1_median": 1.759,
+    "contraction": 0.393,
+    "log_deviation": 0.06,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_pmax_spend",
+    "app_median": 0.63,
+    "stage1_median": 0.293,
+    "contraction": -0.069,
+    "log_deviation": 0.764,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_display_spend",
+    "app_median": 11.102,
+    "stage1_median": 12.106,
+    "contraction": 0.059,
+    "log_deviation": 0.087,
+    "counted": false
+   },
+   {
+    "company": "21ae5756",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.26,
+    "stage1_median": 1.188,
+    "contraction": 0.685,
+    "log_deviation": 0.059,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_pmax_spend",
+    "app_median": 3.286,
+    "stage1_median": 3.352,
+    "contraction": 0.747,
+    "log_deviation": 0.02,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_shopping_spend",
+    "app_median": 2.6,
+    "stage1_median": 2.824,
+    "contraction": 0.667,
+    "log_deviation": 0.082,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_search_spend",
+    "app_median": 1.729,
+    "stage1_median": 1.739,
+    "contraction": 0.288,
+    "log_deviation": 0.006,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "meta_facebook_spend",
+    "app_median": 0.778,
+    "stage1_median": 0.719,
+    "contraction": 0.565,
+    "log_deviation": 0.08,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_search_spend",
+    "app_median": 0.81,
+    "stage1_median": 0.73,
+    "contraction": 0.479,
+    "log_deviation": 0.104,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_pmax_spend",
+    "app_median": 3.816,
+    "stage1_median": 3.378,
+    "contraction": 0.704,
+    "log_deviation": 0.122,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_video_spend",
+    "app_median": 1.276,
+    "stage1_median": 2.985,
+    "contraction": 0.185,
+    "log_deviation": 0.85,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_shopping_spend",
+    "app_median": 2.171,
+    "stage1_median": 1.573,
+    "contraction": 0.065,
+    "log_deviation": 0.322,
+    "counted": false
+   }
+  ],
+  "counted": 8,
+  "within": 8
+ },
+ "d17": {
+  "company:cbfad6a9": {
+   "passed": false,
+   "rhat": 1.048,
+   "ess": 33,
+   "divergences": 0,
+   "seconds": 1047,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.003,
+    "ess_bulk": 1201,
+    "ess_tail": 1811,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "company:21ae5756": {
+   "passed": true,
+   "rhat": 1.005,
+   "ess": 1253,
+   "divergences": 0,
+   "seconds": 373,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.001,
+    "ess_bulk": 1328,
+    "ess_tail": 1799,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "company:672c53b9": {
+   "passed": false,
+   "rhat": 1.02,
+   "ess": 326,
+   "divergences": 0,
+   "seconds": 887,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.004,
+    "ess_bulk": 959,
+    "ess_tail": 1351,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:0": {
+   "passed": true,
+   "rhat": 1.004,
+   "ess": 1447,
+   "divergences": 0,
+   "seconds": 764,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.004,
+    "ess_bulk": 1447,
+    "ess_tail": 1808,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "repro:0": {
+   "passed": true,
+   "rhat": 1.004,
+   "ess": 1447,
+   "divergences": 0,
+   "seconds": 860,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.004,
+    "ess_bulk": 1447,
+    "ess_tail": 1808,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:1": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1658,
+   "divergences": 0,
+   "seconds": 756,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1665,
+    "ess_tail": 2294,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:2": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1558,
+   "divergences": 0,
+   "seconds": 718,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.0,
+    "ess_bulk": 1558,
+    "ess_tail": 1930,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:3": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1069,
+   "divergences": 0,
+   "seconds": 622,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.0,
+    "ess_bulk": 1255,
+    "ess_tail": 1703,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:4": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1932,
+   "divergences": 0,
+   "seconds": 515,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.0,
+    "ess_bulk": 1932,
+    "ess_tail": 2220,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:5": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1601,
+   "divergences": 0,
+   "seconds": 492,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.001,
+    "ess_bulk": 1960,
+    "ess_tail": 2258,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:6": {
+   "passed": true,
+   "rhat": 1.005,
+   "ess": 1361,
+   "divergences": 0,
+   "seconds": 739,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.005,
+    "ess_bulk": 1361,
+    "ess_tail": 1775,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:7": {
+   "passed": true,
+   "rhat": 1.004,
+   "ess": 1453,
+   "divergences": 0,
+   "seconds": 481,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1831,
+    "ess_tail": 2076,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:8": {
+   "passed": true,
+   "rhat": 1.004,
+   "ess": 1301,
+   "divergences": 0,
+   "seconds": 522,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1410,
+    "ess_tail": 1959,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:9": {
+   "passed": true,
+   "rhat": 1.006,
+   "ess": 1352,
+   "divergences": 0,
+   "seconds": 560,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.006,
+    "ess_bulk": 1403,
+    "ess_tail": 1940,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "stage1prior:cbfad6a9": {
+   "passed": false,
+   "rhat": 1.004,
+   "ess": 393,
+   "divergences": 0,
+   "seconds": 739,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1169,
+    "ess_tail": 1958,
+    "passed": true
+   },
+   "worst_parameters": [
+    {
+     "name": "Adstock (tốc độ giảm) · google_search_spend",
+     "rhat": 1.002,
+     "ess_bulk": 812,
+     "ess_tail": 393,
+     "passed": false
+    },
+    {
+     "name": "Bão hòa (độ dốc) · google_search_spend",
+     "rhat": 1.003,
+     "ess_bulk": 889,
+     "ess_tail": 467,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 6",
+     "rhat": 1.002,
+     "ess_bulk": 1124,
+     "ess_tail": 1806,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 3",
+     "rhat": 1.002,
+     "ess_bulk": 1163,
+     "ess_tail": 1681,
+     "passed": true
+    },
+    {
+     "name": "Hệ số chặn",
+     "rhat": 1.002,
+     "ess_bulk": 1169,
+     "ess_tail": 1958,
+     "passed": true
+    }
+   ]
+  },
+  "stage1prior:21ae5756": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1806,
+   "divergences": 0,
+   "seconds": 369,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.001,
+    "ess_bulk": 1817,
+    "ess_tail": 2237,
+    "passed": true
+   },
+   "worst_parameters": [
+    {
+     "name": "Trend · nút 6",
+     "rhat": 1.002,
+     "ess_bulk": 1806,
+     "ess_tail": 2217,
+     "passed": true
+    },
+    {
+     "name": "Hệ số chặn",
+     "rhat": 1.001,
+     "ess_bulk": 1817,
+     "ess_tail": 2237,
+     "passed": true
+    },
+    {
+     "name": "Mùa vụ năm · cos 1",
+     "rhat": 1.002,
+     "ess_bulk": 1884,
+     "ess_tail": 2487,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 2",
+     "rhat": 1.003,
+     "ess_bulk": 1887,
+     "ess_tail": 2184,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 3",
+     "rhat": 1.003,
+     "ess_bulk": 1887,
+     "ess_tail": 2177,
+     "passed": true
+    }
+   ]
+  },
+  "stage1prior:672c53b9": {
+   "passed": true,
+   "rhat": 1.008,
+   "ess": 512,
+   "divergences": 0,
+   "seconds": 1011,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1439,
+    "ess_tail": 1995,
+    "passed": true
+   },
+   "worst_parameters": [
+    {
+     "name": "Bão hòa (độ dốc) · google_video_spend",
+     "rhat": 1.003,
+     "ess_bulk": 512,
+     "ess_tail": 766,
+     "passed": true
+    },
+    {
+     "name": "Adstock (tốc độ giảm) · meta_facebook_spend",
+     "rhat": 1.002,
+     "ess_bulk": 1604,
+     "ess_tail": 658,
+     "passed": true
+    },
+    {
+     "name": "ROI · google_video_spend",
+     "rhat": 1.003,
+     "ess_bulk": 1816,
+     "ess_tail": 913,
+     "passed": true
+    },
+    {
+     "name": "Bão hòa (EC50) · google_video_spend",
+     "rhat": 1.001,
+     "ess_bulk": 1862,
+     "ess_tail": 1067,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 6",
+     "rhat": 1.001,
+     "ess_bulk": 1349,
+     "ess_tail": 1878,
+     "passed": true
+    }
+   ]
+  }
+ },
+ "recovery": {
+  "pairs": 30,
+  "covered": 30,
+  "share": 1.0,
+  "needed": 0.8
+ },
+ "repro": {
+  "max_abs_diff_mean_roi": 0.0,
+  "passed": true
+ }
+}
+g++ not available, if using conda: `conda install gxx`
+[start] learned:cbfad6a9
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_google_search_spend, ec_google_search_spend, slope_google_search_spend, roi_google_search_spend, alpha_google_shopping_spend, ec_google_shopping_spend, slope_google_shopping_spend, roi_google_shopping_spend, alpha_google_pmax_spend, ec_google_pmax_spend, slope_google_pmax_spend, roi_google_pmax_spend, alpha_google_display_spend, ec_google_display_spend, slope_google_display_spend, roi_google_display_spend, alpha_google_video_spend, ec_google_video_spend, slope_google_video_spend, roi_google_video_spend, alpha_meta_facebook_spend, ec_meta_facebook_spend, slope_meta_facebook_spend, roi_meta_facebook_spend, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 844 seconds.
+[done] learned:cbfad6a9: 926 s, D17 passed = False
+[start] learned:21ae5756
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_google_search_spend, ec_google_search_spend, slope_google_search_spend, roi_google_search_spend, alpha_google_shopping_spend, ec_google_shopping_spend, slope_google_shopping_spend, roi_google_shopping_spend, alpha_google_pmax_spend, ec_google_pmax_spend, slope_google_pmax_spend, roi_google_pmax_spend, alpha_meta_facebook_spend, ec_meta_facebook_spend, slope_meta_facebook_spend, roi_meta_facebook_spend, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 462 seconds.
+[done] learned:21ae5756: 537 s, D17 passed = True
+[start] learned:672c53b9
+Initializing NUTS using jitter+adapt_diag...
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pytensor\tensor\rewriting\elemwise.py:1039: UserWarning: Loop fusion failed because the resulting node would exceed the kernel argument limit.
+  warn(
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [intercept, trend_w, control, alpha_google_search_spend, ec_google_search_spend, slope_google_search_spend, roi_google_search_spend, alpha_google_shopping_spend, ec_google_shopping_spend, slope_google_shopping_spend, roi_google_shopping_spend, alpha_google_pmax_spend, ec_google_pmax_spend, slope_google_pmax_spend, roi_google_pmax_spend, alpha_google_video_spend, ec_google_video_spend, slope_google_video_spend, roi_google_video_spend, alpha_meta_facebook_spend, ec_meta_facebook_spend, slope_meta_facebook_spend, roi_meta_facebook_spend, nu_excess, sigma_rel]
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+g++ not available, if using conda: `conda install gxx`
+C:\Users\Admin\Downloads\MMM\.venv\Lib\site-packages\pymc\step_methods\hmc\quadpotential.py:321: RuntimeWarning: overflow encountered in dot
+  return 0.5 * np.dot(x, v_out)
+Sampling 4 chains for 1_000 tune and 1_000 draw iterations (4_000 + 4_000 draws total) took 1318 seconds.
+[done] learned:672c53b9: 1395 s, D17 passed = False
+{
+ "stage1_default_prior": {
+  "rows": [
+   {
+    "company": "cbfad6a9",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.753,
+    "stage1_median": 1.65,
+    "contraction": 0.869,
+    "log_deviation": 0.06,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_shopping_spend",
+    "app_median": 1.833,
+    "stage1_median": 1.499,
+    "contraction": 0.755,
+    "log_deviation": 0.201,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_search_spend",
+    "app_median": 1.508,
+    "stage1_median": 0.986,
+    "contraction": 0.649,
+    "log_deviation": 0.425,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_video_spend",
+    "app_median": 1.982,
+    "stage1_median": 1.759,
+    "contraction": 0.393,
+    "log_deviation": 0.12,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_pmax_spend",
+    "app_median": 1.543,
+    "stage1_median": 0.293,
+    "contraction": -0.069,
+    "log_deviation": 1.66,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_display_spend",
+    "app_median": 1.998,
+    "stage1_median": 12.106,
+    "contraction": 0.059,
+    "log_deviation": 1.802,
+    "counted": false
+   },
+   {
+    "company": "21ae5756",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.664,
+    "stage1_median": 1.188,
+    "contraction": 0.685,
+    "log_deviation": 0.337,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_pmax_spend",
+    "app_median": 2.538,
+    "stage1_median": 3.352,
+    "contraction": 0.747,
+    "log_deviation": 0.278,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_shopping_spend",
+    "app_median": 2.055,
+    "stage1_median": 2.824,
+    "contraction": 0.667,
+    "log_deviation": 0.318,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_search_spend",
+    "app_median": 1.908,
+    "stage1_median": 1.739,
+    "contraction": 0.288,
+    "log_deviation": 0.093,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.288,
+    "stage1_median": 0.719,
+    "contraction": 0.565,
+    "log_deviation": 0.584,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_search_spend",
+    "app_median": 1.543,
+    "stage1_median": 0.73,
+    "contraction": 0.479,
+    "log_deviation": 0.749,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_pmax_spend",
+    "app_median": 2.472,
+    "stage1_median": 3.378,
+    "contraction": 0.704,
+    "log_deviation": 0.312,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_video_spend",
+    "app_median": 1.774,
+    "stage1_median": 2.985,
+    "contraction": 0.185,
+    "log_deviation": 0.52,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_shopping_spend",
+    "app_median": 1.898,
+    "stage1_median": 1.573,
+    "contraction": 0.065,
+    "log_deviation": 0.188,
+    "counted": false
+   }
+  ],
+  "counted": 8,
+  "within": 1
+ },
+ "stage1_matched_prior": {
+  "rows": [
+   {
+    "company": "cbfad6a9",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.638,
+    "stage1_median": 1.65,
+    "contraction": 0.869,
+    "log_deviation": 0.008,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_shopping_spend",
+    "app_median": 1.596,
+    "stage1_median": 1.499,
+    "contraction": 0.755,
+    "log_deviation": 0.063,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_search_spend",
+    "app_median": 0.949,
+    "stage1_median": 0.986,
+    "contraction": 0.649,
+    "log_deviation": 0.038,
+    "counted": true
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_video_spend",
+    "app_median": 1.657,
+    "stage1_median": 1.759,
+    "contraction": 0.393,
+    "log_deviation": 0.06,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_pmax_spend",
+    "app_median": 0.63,
+    "stage1_median": 0.293,
+    "contraction": -0.069,
+    "log_deviation": 0.764,
+    "counted": false
+   },
+   {
+    "company": "cbfad6a9",
+    "channel": "google_display_spend",
+    "app_median": 11.102,
+    "stage1_median": 12.106,
+    "contraction": 0.059,
+    "log_deviation": 0.087,
+    "counted": false
+   },
+   {
+    "company": "21ae5756",
+    "channel": "meta_facebook_spend",
+    "app_median": 1.26,
+    "stage1_median": 1.188,
+    "contraction": 0.685,
+    "log_deviation": 0.059,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_pmax_spend",
+    "app_median": 3.286,
+    "stage1_median": 3.352,
+    "contraction": 0.747,
+    "log_deviation": 0.02,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_shopping_spend",
+    "app_median": 2.6,
+    "stage1_median": 2.824,
+    "contraction": 0.667,
+    "log_deviation": 0.082,
+    "counted": true
+   },
+   {
+    "company": "21ae5756",
+    "channel": "google_search_spend",
+    "app_median": 1.729,
+    "stage1_median": 1.739,
+    "contraction": 0.288,
+    "log_deviation": 0.006,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "meta_facebook_spend",
+    "app_median": 0.778,
+    "stage1_median": 0.719,
+    "contraction": 0.565,
+    "log_deviation": 0.08,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_search_spend",
+    "app_median": 0.81,
+    "stage1_median": 0.73,
+    "contraction": 0.479,
+    "log_deviation": 0.104,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_pmax_spend",
+    "app_median": 3.816,
+    "stage1_median": 3.378,
+    "contraction": 0.704,
+    "log_deviation": 0.122,
+    "counted": true
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_video_spend",
+    "app_median": 1.276,
+    "stage1_median": 2.985,
+    "contraction": 0.185,
+    "log_deviation": 0.85,
+    "counted": false
+   },
+   {
+    "company": "672c53b9",
+    "channel": "google_shopping_spend",
+    "app_median": 2.171,
+    "stage1_median": 1.573,
+    "contraction": 0.065,
+    "log_deviation": 0.322,
+    "counted": false
+   }
+  ],
+  "counted": 8,
+  "within": 8
+ },
+ "d17": {
+  "company:cbfad6a9": {
+   "passed": false,
+   "rhat": 1.048,
+   "ess": 33,
+   "divergences": 0,
+   "seconds": 1047,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.003,
+    "ess_bulk": 1201,
+    "ess_tail": 1811,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "company:21ae5756": {
+   "passed": true,
+   "rhat": 1.005,
+   "ess": 1253,
+   "divergences": 0,
+   "seconds": 373,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.001,
+    "ess_bulk": 1328,
+    "ess_tail": 1799,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "company:672c53b9": {
+   "passed": false,
+   "rhat": 1.02,
+   "ess": 326,
+   "divergences": 0,
+   "seconds": 887,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.004,
+    "ess_bulk": 959,
+    "ess_tail": 1351,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:0": {
+   "passed": true,
+   "rhat": 1.004,
+   "ess": 1447,
+   "divergences": 0,
+   "seconds": 764,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.004,
+    "ess_bulk": 1447,
+    "ess_tail": 1808,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "repro:0": {
+   "passed": true,
+   "rhat": 1.004,
+   "ess": 1447,
+   "divergences": 0,
+   "seconds": 860,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.004,
+    "ess_bulk": 1447,
+    "ess_tail": 1808,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:1": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1658,
+   "divergences": 0,
+   "seconds": 756,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1665,
+    "ess_tail": 2294,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:2": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1558,
+   "divergences": 0,
+   "seconds": 718,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.0,
+    "ess_bulk": 1558,
+    "ess_tail": 1930,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:3": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1069,
+   "divergences": 0,
+   "seconds": 622,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.0,
+    "ess_bulk": 1255,
+    "ess_tail": 1703,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:4": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1932,
+   "divergences": 0,
+   "seconds": 515,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.0,
+    "ess_bulk": 1932,
+    "ess_tail": 2220,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:5": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1601,
+   "divergences": 0,
+   "seconds": 492,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.001,
+    "ess_bulk": 1960,
+    "ess_tail": 2258,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:6": {
+   "passed": true,
+   "rhat": 1.005,
+   "ess": 1361,
+   "divergences": 0,
+   "seconds": 739,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.005,
+    "ess_bulk": 1361,
+    "ess_tail": 1775,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:7": {
+   "passed": true,
+   "rhat": 1.004,
+   "ess": 1453,
+   "divergences": 0,
+   "seconds": 481,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1831,
+    "ess_tail": 2076,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:8": {
+   "passed": true,
+   "rhat": 1.004,
+   "ess": 1301,
+   "divergences": 0,
+   "seconds": 522,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1410,
+    "ess_tail": 1959,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "synthetic:9": {
+   "passed": true,
+   "rhat": 1.006,
+   "ess": 1352,
+   "divergences": 0,
+   "seconds": 560,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.006,
+    "ess_bulk": 1403,
+    "ess_tail": 1940,
+    "passed": true
+   },
+   "worst_parameters": null
+  },
+  "stage1prior:cbfad6a9": {
+   "passed": false,
+   "rhat": 1.004,
+   "ess": 393,
+   "divergences": 0,
+   "seconds": 739,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1169,
+    "ess_tail": 1958,
+    "passed": true
+   },
+   "worst_parameters": [
+    {
+     "name": "Adstock (tốc độ giảm) · google_search_spend",
+     "rhat": 1.002,
+     "ess_bulk": 812,
+     "ess_tail": 393,
+     "passed": false
+    },
+    {
+     "name": "Bão hòa (độ dốc) · google_search_spend",
+     "rhat": 1.003,
+     "ess_bulk": 889,
+     "ess_tail": 467,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 6",
+     "rhat": 1.002,
+     "ess_bulk": 1124,
+     "ess_tail": 1806,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 3",
+     "rhat": 1.002,
+     "ess_bulk": 1163,
+     "ess_tail": 1681,
+     "passed": true
+    },
+    {
+     "name": "Hệ số chặn",
+     "rhat": 1.002,
+     "ess_bulk": 1169,
+     "ess_tail": 1958,
+     "passed": true
+    }
+   ]
+  },
+  "stage1prior:21ae5756": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1806,
+   "divergences": 0,
+   "seconds": 369,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.001,
+    "ess_bulk": 1817,
+    "ess_tail": 2237,
+    "passed": true
+   },
+   "worst_parameters": [
+    {
+     "name": "Trend · nút 6",
+     "rhat": 1.002,
+     "ess_bulk": 1806,
+     "ess_tail": 2217,
+     "passed": true
+    },
+    {
+     "name": "Hệ số chặn",
+     "rhat": 1.001,
+     "ess_bulk": 1817,
+     "ess_tail": 2237,
+     "passed": true
+    },
+    {
+     "name": "Mùa vụ năm · cos 1",
+     "rhat": 1.002,
+     "ess_bulk": 1884,
+     "ess_tail": 2487,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 2",
+     "rhat": 1.003,
+     "ess_bulk": 1887,
+     "ess_tail": 2184,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 3",
+     "rhat": 1.003,
+     "ess_bulk": 1887,
+     "ess_tail": 2177,
+     "passed": true
+    }
+   ]
+  },
+  "stage1prior:672c53b9": {
+   "passed": true,
+   "rhat": 1.008,
+   "ess": 512,
+   "divergences": 0,
+   "seconds": 1011,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1439,
+    "ess_tail": 1995,
+    "passed": true
+   },
+   "worst_parameters": [
+    {
+     "name": "Bão hòa (độ dốc) · google_video_spend",
+     "rhat": 1.003,
+     "ess_bulk": 512,
+     "ess_tail": 766,
+     "passed": true
+    },
+    {
+     "name": "Adstock (tốc độ giảm) · meta_facebook_spend",
+     "rhat": 1.002,
+     "ess_bulk": 1604,
+     "ess_tail": 658,
+     "passed": true
+    },
+    {
+     "name": "ROI · google_video_spend",
+     "rhat": 1.003,
+     "ess_bulk": 1816,
+     "ess_tail": 913,
+     "passed": true
+    },
+    {
+     "name": "Bão hòa (EC50) · google_video_spend",
+     "rhat": 1.001,
+     "ess_bulk": 1862,
+     "ess_tail": 1067,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 6",
+     "rhat": 1.001,
+     "ess_bulk": 1349,
+     "ess_tail": 1878,
+     "passed": true
+    }
+   ]
+  },
+  "learned:cbfad6a9": {
+   "passed": false,
+   "rhat": 1.009,
+   "ess": 297,
+   "divergences": 0,
+   "seconds": 926,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.003,
+    "ess_bulk": 1310,
+    "ess_tail": 1879,
+    "passed": true
+   },
+   "worst_parameters": [
+    {
+     "name": "Adstock (tốc độ giảm) · google_search_spend",
+     "rhat": 1.009,
+     "ess_bulk": 707,
+     "ess_tail": 297,
+     "passed": false
+    },
+    {
+     "name": "Bão hòa (độ dốc) · google_search_spend",
+     "rhat": 1.009,
+     "ess_bulk": 645,
+     "ess_tail": 317,
+     "passed": false
+    },
+    {
+     "name": "Trend · nút 6",
+     "rhat": 1.004,
+     "ess_bulk": 1242,
+     "ess_tail": 1682,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 9",
+     "rhat": 1.003,
+     "ess_bulk": 1248,
+     "ess_tail": 1636,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 3",
+     "rhat": 1.004,
+     "ess_bulk": 1260,
+     "ess_tail": 1913,
+     "passed": true
+    }
+   ]
+  },
+  "learned:21ae5756": {
+   "passed": true,
+   "rhat": 1.003,
+   "ess": 1513,
+   "divergences": 0,
+   "seconds": 537,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.003,
+    "ess_bulk": 2024,
+    "ess_tail": 2020,
+    "passed": true
+   },
+   "worst_parameters": [
+    {
+     "name": "ROI · google_shopping_spend",
+     "rhat": 1.002,
+     "ess_bulk": 1513,
+     "ess_tail": 2082,
+     "passed": true
+    },
+    {
+     "name": "ROI · google_pmax_spend",
+     "rhat": 1.002,
+     "ess_bulk": 1645,
+     "ess_tail": 2188,
+     "passed": true
+    },
+    {
+     "name": "σ tương đối (nhiễu)",
+     "rhat": 1.002,
+     "ess_bulk": 1711,
+     "ess_tail": 2121,
+     "passed": true
+    },
+    {
+     "name": "Trend · nút 5",
+     "rhat": 1.001,
+     "ess_bulk": 1744,
+     "ess_tail": 2052,
+     "passed": true
+    },
+    {
+     "name": "Mùa vụ năm · sin 1",
+     "rhat": 1.0,
+     "ess_bulk": 1771,
+     "ess_tail": 1832,
+     "passed": true
+    }
+   ]
+  },
+  "learned:672c53b9": {
+   "passed": false,
+   "rhat": 1.01,
+   "ess": 570,
+   "divergences": 0,
+   "seconds": 1395,
+   "intercept": {
+    "name": "Hệ số chặn",
+    "rhat": 1.002,
+    "ess_bulk": 1790,
+    "ess_tail": 2241,
+    "passed": true
+   },
+   "worst_parameters": [
+    {
+     "name": "Bão hòa (độ dốc) · google_video_spend",
+     "rhat": 1.01,
+     "ess_bulk": 570,
+     "ess_tail": 922,
+     "passed": true
+    },
+    {
+     "name": "Adstock (tốc độ giảm) · meta_facebook_spend",
+     "rhat": 1.002,
+     "ess_bulk": 1535,
+     "ess_tail": 758,
+     "passed": true
+    },
+    {
+     "name": "ROI · google_video_spend",
+     "rhat": 1.006,
+     "ess_bulk": 1842,
+     "ess_tail": 978,
+     "passed": true
+    },
+    {
+     "name": "Bão hòa (EC50) · google_video_spend",
+     "rhat": 1.002,
+     "ess_bulk": 1779,
+     "ess_tail": 1142,
+     "passed": true
+    },
+    {
+     "name": "Bão hòa (độ dốc) · google_search_spend",
+     "rhat": 1.001,
+     "ess_bulk": 1416,
+     "ess_tail": 1597,
+     "passed": true
+    }
+   ]
+  }
+ },
+ "recovery": {
+  "pairs": 30,
+  "covered": 30,
+  "share": 1.0,
+  "needed": 0.8
+ },
+ "repro": {
+  "max_abs_diff_mean_roi": 0.0,
+  "passed": true
+ }
+}

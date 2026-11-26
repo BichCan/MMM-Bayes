@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Database files
+data/*
+!data/.gitkeep
+
+# IDEs
+.idea/
+.vscode/
+
+# Environment
+.env
+
+# Frontend build
+webapp/node_modules/
+webapp/dist/
+
+research/prior_learning/outputs/
+research/prior_learning/.venv/
+*.dump
+storage/uploads/*
+!storage/uploads/.gitkeep
+*.tgz

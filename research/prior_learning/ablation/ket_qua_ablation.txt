@@ -1,0 +1,94 @@
+== Bảng so sánh (tỷ lệ cờ = tỷ lệ cặp chuỗi × kênh × gốc bị gắn cờ) ==
+cau_hinh                        H0 (s tự do, max) H1 (s=1, max)  H0 + p95  H1 + p95
+so_lan_fit                                      6             6         6         6
+ty_le_dat_D17                                 1.0           1.0       1.0       1.0
+divergence_tong                               0.0           0.0       0.0       0.0
+CRPS_rel_tb                              0.286579      0.313752  0.286904  0.316869
+cov80_tb                                 0.818519       0.82037  0.811111  0.818519
+cov94_tb                                 0.948148      0.955556  0.944444  0.951852
+trung_prior_beta                              0.0      0.055556       0.0       0.0
+trung_prior_K                            0.222222      0.222222  0.222222  0.222222
+trung_prior_s                            0.444444           NaN  0.555556       NaN
+beta_gan_0                               0.111111      0.333333  0.222222  0.388889
+K_qua_nho                                     0.0           0.0       0.0       0.0
+lam_cham_bien                            0.055556           0.0  0.055556       0.0
+roi_hdi_rong_tuong_doi_trung_vi          1.632692      1.870077  1.727475  1.603329
+1_loc_D17                                    True          True      True      True
+2_chan_du_bao                                True         False     False     False
+
+Lưu ý: K và cờ K_qua_nho đo trên thang chi tiêu đã scale, nên không so trực tiếp giữa max và p95. H1 không có tham số s nên cột trung_prior_s để trống. So nhận dạng giữa các cấu hình chủ yếu bằng beta và độ rộng HDI của ROI (không phụ thuộc thang).
+
+== Qua bước lọc và chặn: ['H0 (s tự do, max)'] ==
+Xếp theo tiêu chí chính (ít cờ beta trùng prior hơn, rồi HDI của ROI hẹp hơn):
+                   trung_prior_beta  roi_hdi_rong_tuong_doi_trung_vi
+cau_hinh                                                            
+H0 (s tự do, max)               0.0                            1.633
+Nếu chênh lệch không rõ thì theo quy tắc hòa của D45: chọn s = 1 và scale max. D45 chưa đặt mức chênh tối thiểu, người dùng quyết.
+
+== ROI thay đổi so với H0 (gốc val) ==
+
+H1 (s=1, max) so với H0 (s tự do, max):
+                          roi_median_H0  roi_median_moi  ti_le_ROI  ROI_H0_trong_HDI_moi
+sid      channel                                                                        
+1456bfb1 google_shopping          2.175           2.375      1.092                  True
+         google_search            6.616           8.972      1.356                  True
+         google_display          13.137          10.939      0.833                  True
+21ae5756 meta_facebook            1.110           1.358      1.223                  True
+         google_shopping          0.943           0.864      0.916                  True
+         google_search            1.739           1.919      1.103                  True
+2d84710b google_shopping          5.585           9.729      1.742                 False
+         google_search            3.319           0.967      0.291                  True
+         google_display           1.395           1.564      1.121                  True
+672c53b9 meta_facebook            0.762           0.995      1.305                  True
+         google_search            0.679           0.474      0.699                  True
+         google_video             7.726           4.851      0.628                  True
+796351a6 meta_facebook            0.787           1.636      2.080                 False
+         google_shopping          0.432           0.340      0.788                  True
+         google_search            0.302           0.257      0.851                  True
+cbfad6a9 meta_facebook            1.699           1.829      1.077                  True
+         google_shopping          1.534           1.707      1.113                  True
+         google_search            1.015           1.025      1.009                  True
+
+H0 + p95 so với H0 (s tự do, max):
+                          roi_median_H0  roi_median_moi  ti_le_ROI  ROI_H0_trong_HDI_moi
+sid      channel                                                                        
+1456bfb1 google_shopping          2.175           2.238      1.029                  True
+         google_search            6.616           6.791      1.027                  True
+         google_display          13.137          17.919      1.364                  True
+21ae5756 meta_facebook            1.110           1.253      1.128                  True
+         google_shopping          0.943           1.100      1.166                  True
+         google_search            1.739           1.889      1.086                  True
+2d84710b google_shopping          5.585           5.847      1.047                  True
+         google_search            3.319           3.494      1.053                  True
+         google_display           1.395           1.764      1.264                  True
+672c53b9 meta_facebook            0.762           0.679      0.890                  True
+         google_search            0.679           0.641      0.944                  True
+         google_video             7.726          10.654      1.379                  True
+796351a6 meta_facebook            0.787           0.807      1.026                  True
+         google_shopping          0.432           0.787      1.821                  True
+         google_search            0.302           0.481      1.591                  True
+cbfad6a9 meta_facebook            1.699           1.734      1.020                  True
+         google_shopping          1.534           1.630      1.063                  True
+         google_search            1.015           1.153      1.135                  True
+
+H1 + p95 so với H0 (s tự do, max):
+                          roi_median_H0  roi_median_moi  ti_le_ROI  ROI_H0_trong_HDI_moi
+sid      channel                                                                        
+1456bfb1 google_shopping          2.175           2.402      1.105                  True
+         google_search            6.616           8.628      1.304                  True
+         google_display          13.137          11.274      0.858                  True
+21ae5756 meta_facebook            1.110           1.236      1.114                  True
+         google_shopping          0.943           0.749      0.794                  True
+         google_search            1.739           2.124      1.221                  True
+2d84710b google_shopping          5.585           9.749      1.746                 False
+         google_search            3.319           0.854      0.257                  True
+         google_display           1.395           1.602      1.149                  True
+672c53b9 meta_facebook            0.762           0.776      1.018                  True
+         google_search            0.679           0.384      0.565                  True
+         google_video             7.726          10.446      1.352                  True
+796351a6 meta_facebook            0.787           1.710      2.173                 False
+         google_shopping          0.432           0.512      1.184                  True
+         google_search            0.302           0.298      0.986                  True
+cbfad6a9 meta_facebook            1.699           1.749      1.029                  True
+         google_shopping          1.534           1.524      0.994                  True
+         google_search            1.015           0.972      0.958                  True
